@@ -9,6 +9,8 @@ var target_local_position: Vector2
 
 var target_reached_distance_treshold: float = 1.0
 
+@export var thrust_ease_distance: float = 500.0
+
 
 var _ship_ctr: SpaceShipController
 
@@ -54,9 +56,17 @@ func _tick_loaded(_delta: float) -> Status:
 		target_local_position
 	)
 
+	# Accelerate and deaccelerate smoothly
+	var distance_to_target := steer_towards_direction.length()
+	var thrust_factor := smoothstep(
+		target_reached_distance_treshold,
+		thrust_ease_distance,
+		distance_to_target
+	)
+
 	# Move ship
 	_ship_ctr.apply_input(
-		0.5,
+		0.5 * thrust_factor,
 		0.0,
 		false,
 		SpaceShipController.SteeringMode.STEER_TOWARDS_DIRECTION,

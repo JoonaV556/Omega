@@ -7,6 +7,7 @@ prefetch_nodepath_vars = false
 
 [sub_resource type="BTAction" id="BTAction_yfg0h"]
 script = ExtResource("1_yadi8")
+thrust_ease_distance = null
 
 [sub_resource type="BTSelector" id="BTSelector_yadi8"]
 children = [SubResource("BTAction_yfg0h")]

@@ -1504,6 +1504,8 @@ implement way to move virtualized spaceship in space, without a spaceship contro
                     slow down ship the closer it is to target
 
                 End if target is reached
+            
+            Implement movement while virtualized
 
     
 Implement Virtualized ship movement
