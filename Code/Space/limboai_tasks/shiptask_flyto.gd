@@ -7,7 +7,7 @@ var target_chunk_position: Vector2i
 
 var target_local_position: Vector2
 
-var target_reached_distance_treshold: float = 1.0
+var target_reached_distance_treshold: float = 5.0
 
 @export var thrust_ease_distance: float = 500.0
 
@@ -40,7 +40,6 @@ func _tick_loaded(_delta: float) -> Status:
 	if !is_instance_valid(_ship_ctr):
 		_ship_ctr = get_ship_controller()
 
-	# todo - End if target reached
 	# todo - Fail if target is unreachable
 
 	# Calculate direction to target
@@ -56,17 +55,40 @@ func _tick_loaded(_delta: float) -> Status:
 		target_local_position
 	)
 
-	# Accelerate and deaccelerate smoothly
 	var distance_to_target := steer_towards_direction.length()
+
+	# End if target reached
+	if distance_to_target <= target_reached_distance_treshold:
+		_ship_ctr.apply_input(
+			0.0,
+			0.0,
+			false,
+			SpaceShipController.SteeringMode.STEER_TOWARDS_DIRECTION,
+			Vector2.ZERO,
+			steer_towards_direction
+		)
+		return SUCCESS
+
+	# Use brakes (negative thrust) when close to target
+	var travel_direction := steer_towards_direction.normalized()
+	var approach_speed := maxf(_ship_ctr.linear_velocity.dot(travel_direction), 0.0)
+	var braking_acceleration := _ship_ctr.backward_thruster_force / maxf(_ship_ctr.mass, 0.001)
+	var stopping_distance := approach_speed * 0.5 + approach_speed * approach_speed / (2.0 * maxf(braking_acceleration, 0.001))
+	var thrust_input := -0.5 if distance_to_target <= stopping_distance else 0.5
+
+	# Ease forward thrust near the target while there is room to accelerate.
 	var thrust_factor := smoothstep(
 		target_reached_distance_treshold,
 		thrust_ease_distance,
 		distance_to_target
 	)
+	
+	if thrust_input > 0.0:
+		thrust_input *= thrust_factor
 
 	# Move ship
 	_ship_ctr.apply_input(
-		0.5 * thrust_factor,
+		thrust_input,
 		0.0,
 		false,
 		SpaceShipController.SteeringMode.STEER_TOWARDS_DIRECTION,
@@ -79,5 +101,3 @@ func _tick_loaded(_delta: float) -> Status:
 
 func _tick_virtualized(_delta: float) -> Status:
 	return RUNNING
-
-

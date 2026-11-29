@@ -1500,10 +1500,10 @@ implement way to move virtualized spaceship in space, without a spaceship contro
 
                     ✔ test @done(26-11-28 18:56)
 
-                Prevent overshoots
-                    slow down ship the closer it is to target
+                ✔ Prevent overshoots @done(26-11-29 17:46)
+                    ✔ slow down ship the closer it is to target @done(26-11-29 17:46)
 
-                End if target is reached
+                ✔ End if target is reached @done(26-11-29 17:57)
             
             Implement movement while virtualized
 
