@@ -1511,20 +1511,19 @@ implement way to move virtualized spaceship in space, without a spaceship contro
                 ✔ success when close enough @done(26-11-30 18:32)
 
     
-Virtualized ship movement test 
-    Ship moves between set waypoints
-        setup bt tasks
+✔ Virtualized ship movement test @done(26-11-30 19:22)
+    ✔ Ship moves between set waypoints @done(26-11-30 19:10)
+        ✔ setup bt tasks @done(26-11-30 18:46)
 
-        init waypoints in test script
+        ✔ init waypoints in test script @done(26-11-30 18:46)
 
-    While virtualized, ship is visualized with green circle
-        implement visualisation debug script
+    ✔ While virtualized, ship is visualized with green circle @done(26-11-30 19:10)
+        ✔ implement visualisation debug script @done(26-11-30 19:10)
 
+    ✔ test @done(26-11-30 19:22)
 
     
-
-Spaceship fuel system - flight consumes fuel
-    Spaceship 
-    Ship components
+fix - task fly to - ship overshoots and cannot reach destination
+    
 
 

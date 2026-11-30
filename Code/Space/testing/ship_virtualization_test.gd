@@ -18,11 +18,13 @@ func _ready() -> void:
 	ship_b.name = "wp test"
 
 	# Set initial position
-	ship_b.position_tracker.set_position(Vector2i(1000, 1000), Vector2(SpaceGlobals.chunk_size_pixels / 2.0))
+	ship_b.position_tracker.set_position(Vector2i(998, 999), Vector2(1000, 1000))
 
 	# Register
 	SpaceshipManager.register_ship(ship_b)
 
-	# Set target position 
-	ship_b.bt_instance.get_blackboard().set_var('target_chunk', Vector2i(999, 999))
-	ship_b.bt_instance.get_blackboard().set_var('target_pos', Vector2(1000, 1000))
+	# visualize ship position
+	#var viz := ShipPositionVisualizer.new()
+	#viz.ship = ship_b
+	#
+	#get_tree().current_scene.call_deferred("add_child", viz)

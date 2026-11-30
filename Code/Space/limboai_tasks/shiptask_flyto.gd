@@ -3,6 +3,9 @@ extends SpaceshipTask
 ## ShiptaskFlyto_gd
 
 
+@export var target_chunk_var: StringName = &"target_chunk"
+@export var target_pos_var: StringName = &"target_pos"
+
 var target_chunk_position: Vector2i
 
 var target_local_position: Vector2
@@ -22,12 +25,6 @@ func _generate_name() -> String:
 # Called once during initialization.
 func _setup() -> void:
 	pass
-
-
-# Called each time this task is entered.
-func _enter() -> void:
-	target_chunk_position = blackboard.get_var('target_chunk') as Vector2i
-	target_local_position = blackboard.get_var('target_pos') as Vector2
 
 
 # Called each time this task is exited.
@@ -51,8 +48,8 @@ func _tick_loaded(_delta: float) -> Status:
 	var steer_towards_direction := SpaceUtils.get_interstellar_direction(
 		ship_c_pos,
 		ship_loc_pos,
-		target_chunk_position,
-		target_local_position
+		_get_target_chunk(),
+		_get_target_pos()
 	)
 
 	var distance_to_target := steer_towards_direction.length()
@@ -112,8 +109,8 @@ func _tick_virtualized(delta: float) -> Status:
 	var target_dir := SpaceUtils.get_interstellar_direction(
 		ship_c_pos,
 		ship_loc_pos,
-		target_chunk_position,
-		target_local_position
+		_get_target_chunk(),
+		_get_target_pos()
 	)
 
 	# todo - Fail if target is unreachable
@@ -128,3 +125,11 @@ func _tick_virtualized(delta: float) -> Status:
 	ship.position_tracker.move(target_dir.normalized() * move_amnt)
 
 	return RUNNING
+
+
+func _get_target_chunk() -> Vector2i:
+	return blackboard.get_var(target_chunk_var, Vector2i.MAX)
+
+
+func _get_target_pos() -> Vector2:
+	return blackboard.get_var(target_pos_var, Vector2.INF)

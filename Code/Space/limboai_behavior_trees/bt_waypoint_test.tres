@@ -4,22 +4,55 @@
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_3ot8d"]
 prefetch_nodepath_vars = false
+var/var/name = &"var"
+var/var/type = 6
+var/var/value = Vector2i(998, 999)
+var/var/hint = 0
+var/var/hint_string = ""
+var/var2/name = &"var2"
+var/var2/type = 5
+var/var2/value = Vector2(1000, 1000)
+var/var2/hint = 0
+var/var2/hint_string = ""
+var/var3/name = &"var3"
+var/var3/type = 6
+var/var3/value = Vector2i(998, 999)
+var/var3/hint = 0
+var/var3/hint_string = ""
+var/var4/name = &"var4"
+var/var4/type = 5
+var/var4/value = Vector2(2000, 1000)
+var/var4/hint = 0
+var/var4/hint_string = ""
+var/var5/name = &"var5"
+var/var5/type = 6
+var/var5/value = Vector2i(998, 999)
+var/var5/hint = 0
+var/var5/hint_string = ""
+var/var6/name = &"var6"
+var/var6/type = 5
+var/var6/value = Vector2(1500, 2000)
+var/var6/hint = 0
+var/var6/hint_string = ""
 
 [sub_resource type="BTAction" id="BTAction_yfg0h"]
 script = ExtResource("1_yadi8")
+target_chunk_var = &"var"
+target_pos_var = &"var2"
 
 [sub_resource type="BTAction" id="BTAction_yadi8"]
 script = ExtResource("1_yadi8")
+target_chunk_var = &"var3"
+target_pos_var = &"var4"
 
 [sub_resource type="BTAction" id="BTAction_dur17"]
 script = ExtResource("1_yadi8")
+target_chunk_var = &"var5"
+target_pos_var = &"var6"
 
-[sub_resource type="BTAction" id="BTAction_pph5s"]
-script = ExtResource("1_yadi8")
-
-[sub_resource type="BTSelector" id="BTSelector_yadi8"]
-children = [SubResource("BTAction_yfg0h"), SubResource("BTAction_yadi8"), SubResource("BTAction_dur17"), SubResource("BTAction_pph5s")]
+[sub_resource type="BTSequence" id="BTSequence_yadi8"]
+children = [SubResource("BTAction_yfg0h"), SubResource("BTAction_yadi8"), SubResource("BTAction_dur17")]
 
 [resource]
 blackboard_plan = SubResource("BlackboardPlan_3ot8d")
-root_task = SubResource("BTSelector_yadi8")
+root_task = SubResource("BTSequence_yadi8")

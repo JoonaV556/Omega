@@ -305,6 +305,22 @@ func to_space_coordinate(world_coord: Vector2) -> Array:
 	return res
 
 
+## Converts [chunk coordinates, local position] to a world-space position using a rendered chunk as reference.
+func to_world_coorindates(chunk_coord: Vector2i, local_pos: Vector2) -> Vector2:
+	var rendered_chunk: SpaceChunk = _rendered_chunks.keys().get(0)
+
+	if !rendered_chunk:
+		return Vector2.ZERO
+
+	var reference_chunk_node: Node2D = _rendered_chunks[rendered_chunk]
+	var chunk_offset := chunk_coord - rendered_chunk.coordinates
+
+	return reference_chunk_node.global_position + Vector2(
+		chunk_offset.x * SpaceGlobals.chunk_size_pixels.x,
+		chunk_offset.y * SpaceGlobals.chunk_size_pixels.y
+	) + local_pos
+
+
 static func mark_loaded(ship: SpaceShip, ship_controller: SpaceShipController):
 	_loaded_ships[ship] = ship_controller
 	ship.is_loaded = true

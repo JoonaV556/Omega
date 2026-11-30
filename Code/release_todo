@@ -123,8 +123,8 @@ Features pool
         
         ✔ Loaded ship movement @done(26-11-25 00:43)
 
-        Virtualized ship movement
-            Ship moves between set waypoints 
+        ✔ Virtualized ship movement @done(26-11-30 19:23)
+            ✔ Ship moves between set waypoints @done(26-11-30 19:23)
 
         Spaceship fuel system - flight consumes fuel
             Spaceship 
