@@ -1483,9 +1483,9 @@ implement way to move virtualized spaceship in space, without a spaceship contro
         ✔ returns vector pointing from point inside chunk a to point inside chunk b @done(26-11-27 17:53)
 
 
-    spaceshiptask fly to
-        Flys spaceship to given position, making the ship behave differently based on if its virtualized or loaded
-            Implement movement while loaded
+    ✔ spaceshiptask fly to @done(26-11-30 18:32)
+        ✔ Flys spaceship to given position, making the ship behave differently based on if its virtualized or loaded @done(26-11-30 18:32)
+            ✔ Implement movement while loaded @done(26-11-30 18:32)
                 ✔ shipcontroller @done(26-11-28 17:46)
                     ✔ Add way to set ship steering direction with a vector @done(26-11-28 17:46)
                         ✔ applyinput param steeringmethod @done(26-11-28 17:46)
@@ -1505,7 +1505,10 @@ implement way to move virtualized spaceship in space, without a spaceship contro
 
                 ✔ End if target is reached @done(26-11-29 17:57)
             
-            Implement movement while virtualized
+            ✔ Implement movement while virtualized @done(26-11-30 18:32)
+                ✔ move @done(26-11-30 18:08)
+                ✔ prevent overshooting target @done(26-11-30 18:32)
+                ✔ success when close enough @done(26-11-30 18:32)
 
     
 Implement Virtualized ship movement

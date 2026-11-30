@@ -82,7 +82,7 @@ func _tick_loaded(_delta: float) -> Status:
 		thrust_ease_distance,
 		distance_to_target
 	)
-	
+
 	if thrust_input > 0.0:
 		thrust_input *= thrust_factor
 
@@ -99,5 +99,32 @@ func _tick_loaded(_delta: float) -> Status:
 	return RUNNING
 
 
-func _tick_virtualized(_delta: float) -> Status:
+func _tick_virtualized(delta: float) -> Status:
+	# Estimate ship speed based on its max speed
+	var ship := get_ship()
+	var max_speed := ship.get_max_speed_pixels()
+	var speed := max_speed * 0.4
+
+	# Get direction to target
+	var ship_c_pos := ship.get_chunk()
+	var ship_loc_pos := ship.get_local_position()
+	
+	var target_dir := SpaceUtils.get_interstellar_direction(
+		ship_c_pos,
+		ship_loc_pos,
+		target_chunk_position,
+		target_local_position
+	)
+
+	# todo - Fail if target is unreachable
+
+	# End if close enough
+	var distance_to_target := target_dir.length()
+	if distance_to_target <= target_reached_distance_treshold:
+		return SUCCESS
+
+	# Fly towards target
+	var move_amnt := clampf(speed * delta, 0.0, target_dir.length()) # Prevent overshooting target pos
+	ship.position_tracker.move(target_dir.normalized() * move_amnt)
+
 	return RUNNING
