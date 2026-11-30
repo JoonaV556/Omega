@@ -8,8 +8,17 @@ prefetch_nodepath_vars = false
 [sub_resource type="BTAction" id="BTAction_yfg0h"]
 script = ExtResource("1_yadi8")
 
+[sub_resource type="BTAction" id="BTAction_yadi8"]
+script = ExtResource("1_yadi8")
+
+[sub_resource type="BTAction" id="BTAction_dur17"]
+script = ExtResource("1_yadi8")
+
+[sub_resource type="BTAction" id="BTAction_pph5s"]
+script = ExtResource("1_yadi8")
+
 [sub_resource type="BTSelector" id="BTSelector_yadi8"]
-children = [SubResource("BTAction_yfg0h")]
+children = [SubResource("BTAction_yfg0h"), SubResource("BTAction_yadi8"), SubResource("BTAction_dur17"), SubResource("BTAction_pph5s")]
 
 [resource]
 blackboard_plan = SubResource("BlackboardPlan_3ot8d")

@@ -1511,10 +1511,15 @@ implement way to move virtualized spaceship in space, without a spaceship contro
                 ✔ success when close enough @done(26-11-30 18:32)
 
     
-Implement Virtualized ship movement
-    Ship moves between set waypoints 
+Virtualized ship movement test 
+    Ship moves between set waypoints
+        setup bt tasks
 
-    test
+        init waypoints in test script
+
+    While virtualized, ship is visualized with green circle
+        implement visualisation debug script
+
 
     
 
