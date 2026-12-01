@@ -1523,7 +1523,7 @@ implement way to move virtualized spaceship in space, without a spaceship contro
     ✔ test @done(26-11-30 19:22)
 
     
-fix - task fly to - ship overshoots and cannot reach destination
+✔ fix - task fly to - ship overshoots and cannot reach destination @done(26-12-01 19:02)
     
 
 

@@ -10,10 +10,12 @@ var target_chunk_position: Vector2i
 
 var target_local_position: Vector2
 
-var target_reached_distance_treshold: float = 5.0
+var target_reached_distance_treshold: float = 10.0
 
 @export var thrust_ease_distance: float = 500.0
 
+const VELOCITY_RESPONSE_TIME := 0.5
+const ARRIVAL_SPEED_THRESHOLD := 8.0
 
 var _ship_ctr: SpaceShipController
 
@@ -55,43 +57,17 @@ func _tick_loaded(_delta: float) -> Status:
 	var distance_to_target := steer_towards_direction.length()
 
 	# End if target reached
-	if distance_to_target <= target_reached_distance_treshold:
-		_ship_ctr.apply_input(
-			0.0,
-			0.0,
-			false,
-			SpaceShipController.SteeringMode.STEER_TOWARDS_DIRECTION,
-			Vector2.ZERO,
-			steer_towards_direction
-		)
+	if _has_arrived(distance_to_target):
+		_apply_flight_input(Vector2.ZERO, steer_towards_direction)
 		return SUCCESS
 
-	# Use brakes (negative thrust) when close to target
-	var travel_direction := steer_towards_direction.normalized()
-	var approach_speed := maxf(_ship_ctr.linear_velocity.dot(travel_direction), 0.0)
-	var braking_acceleration := _ship_ctr.backward_thruster_force / maxf(_ship_ctr.mass, 0.001)
-	var stopping_distance := approach_speed * 0.5 + approach_speed * approach_speed / (2.0 * maxf(braking_acceleration, 0.001))
-	var thrust_input := -0.5 if distance_to_target <= stopping_distance else 0.5
-
-	# Ease forward thrust near the target while there is room to accelerate.
-	var thrust_factor := smoothstep(
-		target_reached_distance_treshold,
-		thrust_ease_distance,
+	# Move ship towards target
+	var thruster_inputs := _get_velocity_control_inputs(
+		steer_towards_direction,
 		distance_to_target
 	)
-
-	if thrust_input > 0.0:
-		thrust_input *= thrust_factor
-
-	# Move ship
-	_ship_ctr.apply_input(
-		thrust_input,
-		0.0,
-		false,
-		SpaceShipController.SteeringMode.STEER_TOWARDS_DIRECTION,
-		Vector2.ZERO,
-		steer_towards_direction
-	)
+	
+	_apply_flight_input(thruster_inputs, steer_towards_direction)
 
 	return RUNNING
 
@@ -125,6 +101,83 @@ func _tick_virtualized(delta: float) -> Status:
 	ship.position_tracker.move(target_dir.normalized() * move_amnt)
 
 	return RUNNING
+
+
+func _has_arrived(distance_to_target: float) -> bool:
+	return (
+		distance_to_target <= target_reached_distance_treshold
+		and _ship_ctr.linear_velocity.length() <= ARRIVAL_SPEED_THRESHOLD
+	)
+
+
+func _get_velocity_control_inputs(target_direction: Vector2, distance_to_target: float) -> Vector2:
+	var desired_velocity := _get_desired_velocity(target_direction, distance_to_target)
+	var desired_acceleration := (
+		desired_velocity - _ship_ctr.linear_velocity
+	) / VELOCITY_RESPONSE_TIME
+	var forward := Vector2.UP.rotated(_ship_ctr.global_rotation)
+	var right := Vector2.RIGHT.rotated(_ship_ctr.global_rotation)
+	var forward_acceleration := desired_acceleration.dot(forward)
+	var strafe_acceleration := desired_acceleration.dot(right)
+	var forward_force := (
+		_ship_ctr.forward_thruster_force
+		if forward_acceleration >= 0.0
+		else _ship_ctr.backward_thruster_force
+	)
+	var thrust_input := (
+		forward_acceleration * _ship_ctr.mass / forward_force
+		if forward_force > 0.0
+		else 0.0
+	)
+	var strafe_input := (
+		strafe_acceleration * _ship_ctr.mass / _ship_ctr.strafing_thruster_force
+		if _ship_ctr.strafing_thruster_force > 0.0
+		else 0.0
+	)
+	return Vector2(thrust_input, strafe_input)
+
+
+func _get_desired_velocity(target_direction: Vector2, distance_to_target: float) -> Vector2:
+	var travel_direction := target_direction.normalized()
+	var braking_acceleration := _get_braking_acceleration(travel_direction)
+	var approach_speed := maxf(_ship_ctr.linear_velocity.dot(travel_direction), 0.0)
+	var distance_after_response := maxf(
+		distance_to_target - approach_speed * VELOCITY_RESPONSE_TIME,
+		0.0
+	)
+	var desired_speed := minf(
+		_ship_ctr.max_speed * 16.0,
+		sqrt(2.0 * braking_acceleration * distance_after_response)
+	)
+	return travel_direction * desired_speed
+
+
+func _get_braking_acceleration(travel_direction: Vector2) -> float:
+	var forward := Vector2.UP.rotated(_ship_ctr.global_rotation)
+	var right := Vector2.RIGHT.rotated(_ship_ctr.global_rotation)
+	var reverse_direction := -travel_direction
+	var forward_brake_projection := reverse_direction.dot(forward)
+	var strafe_brake_projection := reverse_direction.dot(right)
+	var forward_brake_force := (
+		_ship_ctr.forward_thruster_force
+		if forward_brake_projection >= 0.0
+		else _ship_ctr.backward_thruster_force
+	)
+	return (
+		absf(forward_brake_projection) * forward_brake_force
+		+ absf(strafe_brake_projection) * _ship_ctr.strafing_thruster_force
+	) / maxf(_ship_ctr.mass, 0.001)
+
+
+func _apply_flight_input(thruster_inputs: Vector2, target_direction: Vector2) -> void:
+	_ship_ctr.apply_input(
+		thruster_inputs.x,
+		thruster_inputs.y,
+		false,
+		SpaceShipController.SteeringMode.STEER_TOWARDS_DIRECTION,
+		Vector2.ZERO,
+		target_direction
+	)
 
 
 func _get_target_chunk() -> Vector2i:
