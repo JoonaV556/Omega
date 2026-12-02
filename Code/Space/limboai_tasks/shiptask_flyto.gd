@@ -66,7 +66,7 @@ func _tick_loaded(_delta: float) -> Status:
 		steer_towards_direction,
 		distance_to_target
 	)
-	
+
 	_apply_flight_input(thruster_inputs, steer_towards_direction)
 
 	return RUNNING
@@ -101,6 +101,14 @@ func _tick_virtualized(delta: float) -> Status:
 	ship.position_tracker.move(target_dir.normalized() * move_amnt)
 
 	return RUNNING
+
+
+func _get_target_chunk() -> Vector2i:
+	return blackboard.get_var(target_chunk_var, Vector2i.MAX)
+
+
+func _get_target_pos() -> Vector2:
+	return blackboard.get_var(target_pos_var, Vector2.INF)
 
 
 func _has_arrived(distance_to_target: float) -> bool:
@@ -178,11 +186,3 @@ func _apply_flight_input(thruster_inputs: Vector2, target_direction: Vector2) ->
 		Vector2.ZERO,
 		target_direction
 	)
-
-
-func _get_target_chunk() -> Vector2i:
-	return blackboard.get_var(target_chunk_var, Vector2i.MAX)
-
-
-func _get_target_pos() -> Vector2:
-	return blackboard.get_var(target_pos_var, Vector2.INF)

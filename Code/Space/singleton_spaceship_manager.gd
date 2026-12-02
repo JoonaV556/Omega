@@ -16,9 +16,14 @@ static var  _assigned_ids: int = 0
 
 
 func _throttled_process(delta: float):
-	for ship: SpaceShip in autonomous_ships:
+	for ship: SpaceShip in registered_ships.values():
+
+		# Update npc behavior
 		if !ship.is_loaded:
 			ship.bt_instance.update(delta)
+
+		# Update other logic 
+		ship.update(delta)
 
 
 func _physics_process(delta: float) -> void:

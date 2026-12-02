@@ -1,0 +1,24 @@
+class_name FuelStorage
+extends ShipModule
+
+
+var fuel: float = 0.0
+
+var max_fuel: float = 800.0
+
+
+func _init() -> void:
+    fill()
+
+
+func fill():
+    fuel = max_fuel
+
+
+func burn(amnt: float):
+    fuel = clampf(fuel - amnt, 0.0, max_fuel)
+
+
+func has_fuel() -> bool:
+    return fuel >= 0.0
+

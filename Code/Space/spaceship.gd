@@ -6,6 +6,8 @@ var name: String
 
 var position_tracker: VirtualStellarPositionTracker
 
+var fuel_storage: FuelStorage
+
 var is_loaded: bool = false
 
 ## Meters per second
@@ -20,6 +22,14 @@ var bt_instance: BTInstance
 
 func _init() -> void:
     position_tracker = VirtualStellarPositionTracker.new()
+    fuel_storage = FuelStorage.new()
+
+
+func update(delta: float):
+    # Flight consumes fuel
+    
+    
+    pass
 
 
 func get_chunk() -> Vector2i:
