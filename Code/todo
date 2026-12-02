@@ -1549,8 +1549,17 @@ flying consumes fuel
 
     ✔ ship manager update ships in throttled @done(26-12-02 21:53)
 
-    ship update func 
-        consume fuel from tanks
+    consume fuel from tank
+        var max fuel consumption
+
+        var fuel consumption curve
+
+        init
+            get curve
+
+    Fuel UI
+
+        
 
 
 

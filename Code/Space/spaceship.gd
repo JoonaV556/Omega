@@ -18,6 +18,9 @@ var bt_resource: BehaviorTree
 
 var bt_instance: BTInstance
 
+## Fuel consumption per meter flown 
+var max_fuel_consumption: float
+
 
 
 func _init() -> void:
@@ -27,7 +30,7 @@ func _init() -> void:
 
 func update(delta: float):
     # Flight consumes fuel
-    
+
     
     pass
 
