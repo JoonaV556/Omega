@@ -2,8 +2,10 @@ class_name FuelStorage
 extends ShipModule
 
 
+## Current fuel in liters
 var fuel: float = 0.0
 
+## Max fuel in liters
 var max_fuel: float = 800.0
 
 

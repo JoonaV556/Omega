@@ -10,29 +10,54 @@ var fuel_storage: FuelStorage
 
 var is_loaded: bool = false
 
+
 ## Meters per second
 var max_speed: float = 50.0
 
-## AI 
+
+# AI 
 var bt_resource: BehaviorTree
 
 var bt_instance: BTInstance
 
-## Fuel consumption per meter flown 
-var max_fuel_consumption: float
 
+# Fuel
+## Fuel consumption in liters
+var fuel_consumption_per_meter: float = 0.02
+
+var last_pos: Array = []
 
 
 func _init() -> void:
     position_tracker = VirtualStellarPositionTracker.new()
     fuel_storage = FuelStorage.new()
 
+    last_pos.append(position_tracker.current_chunk_coordinates)
+    last_pos.append(position_tracker.current_local_position)
 
-func update(delta: float):
-    # Flight consumes fuel
 
-    
-    pass
+func _burn_fuel():
+    var new_c_pos := position_tracker.current_chunk_coordinates
+    var new_l_pos := position_tracker.current_local_position
+    var move_delta_pixels := SpaceUtils.get_interstellar_direction(
+        last_pos[0],
+        last_pos[1],
+        new_c_pos,
+        new_l_pos
+    ).length()
+
+    last_pos[0] = new_c_pos
+    last_pos[1] = new_l_pos
+
+    var distance_flown_meters := move_delta_pixels / 16.0
+
+    var fuel_cons = distance_flown_meters * fuel_consumption_per_meter
+
+    fuel_storage.burn(fuel_cons)
+
+
+func update(_delta: float):
+    _burn_fuel()
 
 
 func get_chunk() -> Vector2i:

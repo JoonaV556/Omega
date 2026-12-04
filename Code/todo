@@ -1524,13 +1524,9 @@ implement way to move virtualized spaceship in space, without a spaceship contro
 
     
 ✔ fix - task fly to - ship overshoots and cannot reach destination @done(26-12-01 19:02)
-    
 
-Implement - flight consumes fuel
-    ideas
-        raw speed-based fuel calculation
 
-flying consumes fuel 
+✔ flying consumes fuel @done(26-12-04 21:20)
     ✔ shipmodule class @done(26-12-02 21:46)
 
     ✔ fuel storage class @done(26-12-02 21:50)
@@ -1549,21 +1545,20 @@ flying consumes fuel
 
     ✔ ship manager update ships in throttled @done(26-12-02 21:53)
 
-    consume fuel from tank
-        var max fuel consumption
+    ✔ ship @done(26-12-04 21:15)
+        ✔ fuel cons curve @done(26-12-04 21:15)
 
-        var fuel consumption curve
+    ✔ consume fuel from tank @done(26-12-04 21:15)
+        ✔ var max fuel consumption @done(26-12-04 21:15)
 
-        init
-            get curve
+        ✔ var fuel consumption curve @done(26-12-04 21:15)
 
-    Fuel UI
+        ✔ init @done(26-12-04 21:15)
+            ✔ get curve @done(26-12-04 21:15)
 
-        
+    ✔ test & adjust fuel consumption @done(26-12-04 21:20)
 
-
-
-
+Fuel UI
 
 if no fuel
     spaceship cant fly

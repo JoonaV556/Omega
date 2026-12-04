@@ -19,7 +19,7 @@ func _throttled_process(delta: float):
 	for ship: SpaceShip in registered_ships.values():
 
 		# Update npc behavior
-		if !ship.is_loaded:
+		if !ship.is_loaded and ship.bt_instance:
 			ship.bt_instance.update(delta)
 
 		# Update other logic 
