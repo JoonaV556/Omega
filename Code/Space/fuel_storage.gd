@@ -22,5 +22,5 @@ func burn(amnt: float):
 
 
 func has_fuel() -> bool:
-    return fuel >= 0.0
+    return fuel > 0.0
 

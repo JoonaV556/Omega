@@ -1558,10 +1558,8 @@ implement way to move virtualized spaceship in space, without a spaceship contro
 
     ✔ test & adjust fuel consumption @done(26-12-04 21:20)
 
-Fuel UI
-
-if no fuel
-    spaceship cant fly
+✔ if no fuel @done(26-12-05 19:51)
+    ✔ spaceship cant fly @done(26-12-05 19:51)
 
     
     

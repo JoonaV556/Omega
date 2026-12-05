@@ -98,6 +98,10 @@ func _tick_virtualized(delta: float) -> Status:
 
 	# Fly towards target
 	var move_amnt := clampf(speed * delta, 0.0, target_dir.length()) # Prevent overshooting target pos
+
+	if !ship.fuel_storage.has_fuel():
+		return RUNNING
+
 	ship.position_tracker.move(target_dir.normalized() * move_amnt)
 
 	return RUNNING

@@ -25,6 +25,7 @@ enum SteeringMode {
 
 ## Reference to the virtual spaceship instance.
 var ship_id: int = -1
+var ship: SpaceShip
 
 # Where ship points to
 var input_steer_direction: Vector2
@@ -71,6 +72,12 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if !ship:
+		ship = SpaceshipManager.get_ship(ship_id)
+
+	if !ship.fuel_storage.has_fuel():
+		return
+
 	# steer 
 	var angle_rad = Vector2.UP.angle_to(input_steer_direction)
 
