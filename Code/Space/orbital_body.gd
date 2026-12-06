@@ -17,6 +17,9 @@ var orbit_radius: float
 ## Children bodies orbiting this body
 var orbiting_children: Array[OrbitalBody]
 
+## Index of the body inside its orbital system
+var body_idx: int 
+
 
 ## Returns the sum of orbit radiuses of the body and all of its hierarchical parents in the orbital tree.
 func get_accumulated_orbit_radius() -> float:

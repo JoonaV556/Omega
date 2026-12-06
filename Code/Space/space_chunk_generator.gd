@@ -128,8 +128,6 @@ static func generate_chunk(
 			print('\n%s' % [_body.name])
 
 	# Decide sizes of orbits
-	if coords == Vector2i(1001, 1001):
-		print("asd")
 	var bodies_root := _generate_orbits(
 		bodies,
 		 _orbital_center_position, 
@@ -582,6 +580,7 @@ static func generate_bodies(
 		root = PhysicalBody.new(
 			_generate_random_name(rng)
 		)
+	root.body_idx = 0
 	bodies.append(root)
 
 	# Generate rest of the bodies
@@ -591,6 +590,8 @@ static func generate_bodies(
 		var body := PhysicalBody.new(
 			_generate_random_name(rng)
 		)
+
+		body.body_idx = body_idx # Assign indexes to bodies based on order they are generated
 
 		bodies.append(body)
 

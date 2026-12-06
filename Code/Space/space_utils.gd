@@ -52,3 +52,8 @@ static func get_interstellar_direction(
 	pos_b: Vector2
 	) -> Vector2:
 	return Vector2(chunk_b - chunk_a) * SpaceGlobals.chunk_size_pixels + pos_b - pos_a
+
+
+## Returns unique identifier for referencing orbital bodies in space
+static func get_stellar_body_id(chunk: SpaceChunk, body: OrbitalBody) -> Vector3i:
+	return Vector3i(chunk.coordinates.x, chunk.coordinates.y, body.body_idx)

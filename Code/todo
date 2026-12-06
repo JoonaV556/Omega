@@ -1561,6 +1561,37 @@ implement way to move virtualized spaceship in space, without a spaceship contro
 ✔ if no fuel @done(26-12-05 19:51)
     ✔ spaceship cant fly @done(26-12-05 19:51)
 
+✔ su @done(26-12-06 18:21)
+    ✔ func get_body_index @done(26-12-06 18:21)
+
+✔ spaceutils @done(26-12-06 18:21)
+    ✔ get_body_id -> Vector3i @done(26-12-06 18:21)
+        ✔ = chunk x @done(26-12-06 18:21)
+        ✔ y = chunk y @done(26-12-06 18:21)
+        ✔ z = planet index @done(26-12-06 18:21)
+
+ship module 
+    func update 
+
+ship 
+    update()
+        update modules 
+
+ship module - discovery scanner 
+    scans & returns nearby planets indexes
+
+discoveryagent
+    discovereed bodies
+
+    discover_body(body id)
+
+ship scanner 
+    discover discovered bodies using agent
+
+    when player enters chunk, discover chunk
+
+
+Ships can scan nearby planets to discover them
     
-    
+
 

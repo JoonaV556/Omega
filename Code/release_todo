@@ -126,12 +126,12 @@ Features pool
         ✔ Virtualized ship movement @done(26-11-30 19:23)
             ✔ Ship moves between set waypoints @done(26-11-30 19:23)
 
-        Spaceship fuel system - flight consumes fuel
-            Spaceship 
-            Ship components
+        ✔ Spaceship fuel system - flight consumes fuel @done(26-12-05 19:55)
+            ✔ Spaceship @done(26-12-05 19:55)
+            ✔ Ship components @done(26-12-05 19:55)
 
         Scouting system
-            Player can scan planets in range using spectrometry scanner
+            Ships can scan nearby planets to discover them
             Ai ships can scan planets
             Virtualized ai ships can scan planets
 
