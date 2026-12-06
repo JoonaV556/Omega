@@ -1,5 +1,5 @@
 class_name VirtualStellarPositionTracker
-extends RefCounted
+extends ShipModule
 
 var chunk_size_pixels: Vector2 = SpaceGlobals.chunk_size_pixels
 

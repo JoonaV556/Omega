@@ -27,10 +27,16 @@ var fuel_consumption_per_meter: float = 0.02
 
 var last_pos: Array = []
 
+# Modules
+var modules: Array[ShipModule] = []
+
 
 func _init() -> void:
     position_tracker = VirtualStellarPositionTracker.new()
+    modules.append(position_tracker)
+
     fuel_storage = FuelStorage.new()
+    modules.append(fuel_storage)
 
     last_pos.append(position_tracker.current_chunk_coordinates)
     last_pos.append(position_tracker.current_local_position)
@@ -56,7 +62,10 @@ func _burn_fuel():
     fuel_storage.burn(fuel_cons)
 
 
-func update(_delta: float):
+func update(delta: float):
+    for module: ShipModule in modules:
+        module._update(delta)
+    
     _burn_fuel()
 
 

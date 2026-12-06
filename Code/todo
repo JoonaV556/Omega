@@ -1570,12 +1570,15 @@ implement way to move virtualized spaceship in space, without a spaceship contro
         ✔ y = chunk y @done(26-12-06 18:21)
         ✔ z = planet index @done(26-12-06 18:21)
 
-ship module 
-    func update 
+✔ ship module @done(26-12-06 18:23)
+    ✔ func update @done(26-12-06 18:23)
 
-ship 
-    update()
-        update modules 
+✔ ship @done(26-12-06 18:26)
+    ✔ track & update shipmodules @done(26-12-06 18:26)
+
+✔ ship @done(26-12-06 18:27)
+    ✔ update() @done(26-12-06 18:27)
+        ✔ update modules @done(26-12-06 18:27)
 
 ship module - discovery scanner 
     scans & returns nearby planets indexes
