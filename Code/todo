@@ -1580,21 +1580,40 @@ implement way to move virtualized spaceship in space, without a spaceship contro
     ✔ update() @done(26-12-06 18:27)
         ✔ update modules @done(26-12-06 18:27)
 
-ship module - discovery scanner 
-    scans & returns nearby planets indexes
 
-discoveryagent
-    discovereed bodies
+✔ body node @done(26-12-07 02:59)
+    ✔ get ref to its chunk @done(26-12-07 02:59)
+    
+✔ 2d ship module - discovery scenner 2d (scanner for player ship) @done(26-12-07 02:59)
+    ✔ scan with scan key @done(26-12-07 02:21)
 
-    discover_body(body id)
+    ✔ cooldown between scans @done(26-12-07 02:21)
 
-ship scanner 
-    discover discovered bodies using agent
+    ✔ scan @done(26-12-07 02:59)
+        ✔ get bodies in radius @done(26-12-07 02:59)
 
-    when player enters chunk, discover chunk
+    ✔ signal on scanned (bodies) @done(26-12-07 02:21)
 
+    ✔ test @done(26-12-07 02:59)
 
-Ships can scan nearby planets to discover them
+- Ships can scan nearby planets to discover them
+
+    - player can scan bodies
+        discoveryagent
+            discovereed bodies
+
+            discover_body(body id)
+
+        test script - player ship
+            add init discoveryagent
+
+        2d scanner 
+            send scanned body ids to DA
+
+            send entered chunks to DA
+
+    - virtualized ships can discover chunks and bodies
+
     
 
 

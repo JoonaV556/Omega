@@ -183,6 +183,11 @@ func _draw_chunk_bodies(chunk: SpaceChunk, chunk_root: Node2D, bodies_root: Orbi
 			if body_node:
 				orbital_root.body_spin_pivot.add_child(body_node)
 
+			# Add ref to chunk, so scene systems can reference it 
+			var sos := body_node as StellarObjectSprite2D
+			if sos:
+				sos.chunk = chunk
+
 			# Place root body in the center position
 			if is_root:
 				orbital_root.position = chunk.orbital_center_position
@@ -431,6 +436,11 @@ func draw_body(body: OrbitalBody) -> Node2D:
 	
 	if body is PhysicalBody:
 		drawn = draw_physical_body(body as PhysicalBody)
+
+	# Assign reference to the body, so scene systems can reference it 
+	var sos := drawn as StellarObjectSprite2D
+	if sos:
+		sos.object = body
 
 	return drawn
 

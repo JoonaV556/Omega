@@ -5,6 +5,10 @@ var _cached_texture: Texture
 
 var radius_pixels: float
 
+var object: OrbitalBody
+
+var chunk: SpaceChunk
+
 
 func set_radius_pixels(value: float) -> void:
 	radius_pixels = value

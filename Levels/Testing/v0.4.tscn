@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://dponu0tksyqpk" path="res://Assets_LICENSED/Sprites/tileset_placeholder_three-step-gradient_30x30.png" id="13_gtru1"]
 [ext_resource type="Script" uid="uid://dnekswxt7c1md" path="res://Code/Space/stellar_position_updater.gd" id="14_bgxre"]
 [ext_resource type="PackedScene" uid="uid://bwpqetyfarmi8" path="res://Scenes/Space/scene_spaceship.tscn" id="14_go2ds"]
+[ext_resource type="Script" uid="uid://cqp2ml2q12bct" path="res://Code/Space/discovery_scanner_2d.gd" id="15_1g581"]
 [ext_resource type="LabelSettings" uid="uid://cfjb0jjtmfohv" path="res://Resources/UI/label_settings_overlay_transparent.tres" id="15_551uo"]
 [ext_resource type="Script" uid="uid://dkiiopqap8m14" path="res://Code/Space/omega_ui.gd" id="15_gu1vu"]
 [ext_resource type="Script" uid="uid://bvauvrtpif65y" path="res://Code/Space/player_ship_input.gd" id="15_l3iv5"]
@@ -969,6 +970,11 @@ radius = 29.0
 [node name="StellarPositionUpdater2D" type="Node" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=297247719]
 script = ExtResource("14_bgxre")
 metadata/_custom_type_script = "uid://dnekswxt7c1md"
+
+[node name="DiscoveryScanner2D" type="Node2D" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=1136234436]
+script = ExtResource("15_1g581")
+scan_radius_pixels = 5000.0
+metadata/_custom_type_script = "uid://cqp2ml2q12bct"
 
 [node name="NPC Ship" type="RigidBody2D" parent="CanvasLayer - Gameworld" unique_id=1429536951]
 position = Vector2(-323, -469)
