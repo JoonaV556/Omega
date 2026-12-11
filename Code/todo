@@ -1622,6 +1622,38 @@ s
             ✔ connect scanner scanned to proxy.call_func @done(26-12-11 20:21)
 
     add - virtualized ships can scan & discover bodies
+        make scr singleton
+            ✔ make singleton node @done(26-12-11 23:57)
+
+            ✔ refactor referencing classes to use singleton @done(26-12-12 00:00)
+
+            ✔ make static members non static @done(26-12-12 00:03)
+
+            ✔ test @done(26-12-12 00:05)
+
+            fix 
+                classes refercing scr singleton in _ready() causing errors since scr is not yet ready
+                    make scr autoload with different name so node is already loaded in _ready
+
+        scr
+            array chunkcache s100
+
+            add generated chunks to cache
+
+            if cache full
+                pop front 
+                push back new chunk
+
+            func get_chunk_full_detail
+                get from cache
+                
+                if not in cache, generate new one
+
+        shipmodule discoveryscanner
+            signal on_body_scanned    
+
+            func scan
+                scans all bodies in chunk 
 
     add  - scan key to key keymap doc ui
 

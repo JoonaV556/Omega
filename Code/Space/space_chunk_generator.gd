@@ -1,5 +1,5 @@
 class_name SpaceChunkGenerator
-extends RefCounted
+extends Node
 
 
 enum ChunkDetailLevel {
@@ -9,9 +9,14 @@ enum ChunkDetailLevel {
 }
 
 
+static var instance: SpaceChunkGenerator
+
+
 const _seed: int = 123
 
 const _default_system_odds: float = 0.2
+
+var _chunk_cache: Array[SpaceChunk]
 
 
 class generator_params:
@@ -54,7 +59,14 @@ class generator_params:
 	var orbital_velocity_scale: float = 100.0
 
 
-static func generate_chunk(
+func _ready() -> void:
+	if instance:
+		push_error("SpaceChunkGenerator: duplicate generator singleton detected")
+
+	instance = self
+
+
+func generate_chunk(
 	coords: Vector2i, 
 	detail_level: ChunkDetailLevel = ChunkDetailLevel.FULL,
 	params: generator_params = SpaceGlobals.get_chunk_generator_params()
@@ -159,10 +171,12 @@ static func generate_chunk(
 	# Assign bodies to chunk 
 	chunk.bodies_root = bodies_root
 
+	
+
 	return chunk
 
 
-static func assign_spins_and_velocities(
+func assign_spins_and_velocities(
 	root: OrbitalBody,
 	rng: RandomNumberGenerator,
 	params: generator_params = SpaceGlobals.get_chunk_generator_params()
@@ -198,7 +212,7 @@ static func assign_spins_and_velocities(
 			) * distance_scale
 
 
-static func generate_body_sizes(
+func generate_body_sizes(
 	root: OrbitalBody,
 	orbital_center_position: Vector2,
 	rng: RandomNumberGenerator,
@@ -239,7 +253,7 @@ static func generate_body_sizes(
 
 
 ## NOTE: may remove bodies in the orbital hierarchy if they dont fit inside the chunk bounds
-static func _generate_orbits(
+func _generate_orbits(
 	_bodies: Array[OrbitalBody],
 	orbital_center_position: Vector2,
 	rng: RandomNumberGenerator,
@@ -333,7 +347,7 @@ static func _generate_orbits(
 	return root
 
 
-static func _assign_orbit_parent(
+func _assign_orbit_parent(
 	body: OrbitalBody,
 	orbit_tracks: Dictionary[OrbitalBody, Array],
 	rng: RandomNumberGenerator,
@@ -382,7 +396,7 @@ static func _assign_orbit_parent(
 	return true
 
 
-static func _generate_body_size(
+func _generate_body_size(
 	body: PhysicalBody, 
 	rng: RandomNumberGenerator, 
 	_center_edge_distance: float,
@@ -483,7 +497,7 @@ static func _generate_body_size(
 	return body
 
 
-static func _generate_orbit_tracks(min_radius: float, max_radius: float) -> Array[float]:
+func _generate_orbit_tracks(min_radius: float, max_radius: float) -> Array[float]:
 	var tracks: Array[float] = []
 	var accumulus := 0.0
 	var step := min_radius * 3.0
@@ -504,7 +518,7 @@ static func _generate_orbit_tracks(min_radius: float, max_radius: float) -> Arra
 
 
 ## Limits the orbit radius of bodies that will orbit this body to prevent colliding orbits
-static func _body_limit_orbit_radius(
+func _body_limit_orbit_radius(
 	body: OrbitalBody,
 	_center_edge_distance: float,
 	) -> float:
@@ -540,7 +554,7 @@ static func _body_limit_orbit_radius(
 
 
 ## Generates an orbital structure (orbital bodies orbiting each other). Returns the root body other bodies orbit around. Does not generate orbit radiuses or body sizes.
-static func generate_bodies(
+func generate_bodies(
 		bodies_seed: int,
 		bodies_min: int,
 		bodies_max: int,
@@ -598,7 +612,7 @@ static func generate_bodies(
 	return bodies
 
 
-static func print_orbital_structure(root: OrbitalBody) -> void:
+func print_orbital_structure(root: OrbitalBody) -> void:
 	if root == null:
 		print("\nOrbital structure: no bodies generated")
 		return
@@ -608,7 +622,7 @@ static func print_orbital_structure(root: OrbitalBody) -> void:
 	_print_orbital_children(root, 1)
 
 
-static func _print_orbital_children(parent: OrbitalBody, depth: int) -> void:
+func _print_orbital_children(parent: OrbitalBody, depth: int) -> void:
 	for body: OrbitalBody in parent.orbiting_children:
 		var indentation := "  ".repeat(depth)
 		print("%sSecondary body: %s orbits %s" % [indentation, body.name, parent.name])
@@ -616,7 +630,7 @@ static func _print_orbital_children(parent: OrbitalBody, depth: int) -> void:
 
 
 ## Prints each body's orbit radius, parent, and total distance from the orbital center.
-static func _print_orbit_radius_report(body: OrbitalBody, depth: int = 0) -> void:
+func _print_orbit_radius_report(body: OrbitalBody, depth: int = 0) -> void:
 	if depth == 0:
 		print("\nGenerated orbit radii:")
 
@@ -639,7 +653,7 @@ static func _print_orbit_radius_report(body: OrbitalBody, depth: int = 0) -> voi
 
 
 ## Prints each physical body's size radius and diameter alongside its orbital distance.
-static func _print_body_size_report(body: OrbitalBody, depth: int = 0) -> void:
+func _print_body_size_report(body: OrbitalBody, depth: int = 0) -> void:
 	if depth == 0:
 		print("\nGenerated body sizes:")
 
@@ -669,7 +683,7 @@ static func _print_body_size_report(body: OrbitalBody, depth: int = 0) -> void:
 
 
 ## Returns the galaxy the given chunk belongs to. Null if the chunk is in empty space (no galaxy).
-static func _generate_galaxy(chunk_coords: Vector2i, galaxy_odds: float) -> Galaxy:
+func _generate_galaxy(chunk_coords: Vector2i, galaxy_odds: float) -> Galaxy:
 	# Decide if chunk has galaxy 
 	var gal_coords := SpaceUtils.get_galaxy_space_coords(chunk_coords)
 	var gal_seed := hash(Vector4i(gal_coords.x, gal_coords.y, _seed, 1))
@@ -686,7 +700,7 @@ static func _generate_galaxy(chunk_coords: Vector2i, galaxy_odds: float) -> Gala
 	return gal
 
 
-static func get_random_point_in_inner_square(square_dimensions: Vector2, rng: RandomNumberGenerator, inner_square_scale_ratio: float = 0.7) -> Vector2:
+func get_random_point_in_inner_square(square_dimensions: Vector2, rng: RandomNumberGenerator, inner_square_scale_ratio: float = 0.7) -> Vector2:
 	var scale_ratio := clampf(inner_square_scale_ratio, 0.0, 1.0)
 	var inner_dimensions := square_dimensions * scale_ratio
 	var inner_min := (square_dimensions - inner_dimensions) * 0.5
@@ -697,7 +711,7 @@ static func get_random_point_in_inner_square(square_dimensions: Vector2, rng: Ra
 	)
 
 
-static func _generate_random_name(_rng: RandomNumberGenerator = RandomNumberGenerator.new()) -> String:
+func _generate_random_name(_rng: RandomNumberGenerator = RandomNumberGenerator.new()) -> String:
 	var roots: Array = [
 		"Aster", "Boreal", "Cinder", "Drift", "Eos", "Feral",
 		"Gale", "Hallow", "Iris", "Juno", "Kite", "Lyra",
@@ -708,14 +722,14 @@ static func _generate_random_name(_rng: RandomNumberGenerator = RandomNumberGene
 	return "%s %s" % [roots[_rng.randi() % roots.size()], suffix]
 
 
-static func _pick_planet_grid_size(num_planets: int) -> Vector2i:
+func _pick_planet_grid_size(num_planets: int) -> Vector2i:
 	var columns := int(ceil(sqrt(float(maxi(1, num_planets)))))
 	var rows := int(ceil(float(maxi(1, num_planets)) / float(columns)))
 	return _clamp_grid_size(Vector2i(columns, rows))
 
 
 ## Divides chunk into a grid and returns a centered position inside a randomly picked grid cell. Useful for randomizing positions inside chunks while preventing objects from being too close to chunk edges.
-static func _pick_random_grid_cell_center(
+func _pick_random_grid_cell_center(
 	rng: RandomNumberGenerator,
 	chunk_size: Vector2,
 	grid_size: Vector2i
@@ -727,7 +741,7 @@ static func _pick_random_grid_cell_center(
 	return _get_grid_cell_center(cell, chunk_size, grid_size)
 
 
-static func _get_grid_cell_center(cell: Vector2i, chunk_size: Vector2, grid_size: Vector2i) -> Vector2:
+func _get_grid_cell_center(cell: Vector2i, chunk_size: Vector2, grid_size: Vector2i) -> Vector2:
 	var cell_size := Vector2(
 		chunk_size.x / float(grid_size.x),
 		chunk_size.y / float(grid_size.y)
@@ -735,14 +749,14 @@ static func _get_grid_cell_center(cell: Vector2i, chunk_size: Vector2, grid_size
 	return (Vector2(cell) + Vector2(0.5, 0.5)) * cell_size
 
 
-static func _clamp_grid_size(grid_size: Vector2i) -> Vector2i:
+func _clamp_grid_size(grid_size: Vector2i) -> Vector2i:
 	return Vector2i(
 		maxi(1, grid_size.x),
 		maxi(1, grid_size.y)
 	)
 
 
-static func _get_max_radius_for_position(
+func _get_max_radius_for_position(
 		position: Vector2,
 		chunk_size: Vector2,
 		occupied_cells: Dictionary,
@@ -764,21 +778,21 @@ static func _get_max_radius_for_position(
 	return max_radius
 
 
-static func _get_distance_to_closest_chunk_edge(position: Vector2, chunk_size: Vector2) -> float:
+func _get_distance_to_closest_chunk_edge(position: Vector2, chunk_size: Vector2) -> float:
 	return minf(
 		minf(absf(position.x), absf(chunk_size.x - position.x)),
 		minf(absf(position.y), absf(chunk_size.y - position.y))
 	)
 
 
-static func _clamp_point_to_rect(point: Vector2, rect_min: Vector2, rect_max: Vector2) -> Vector2:
+func _clamp_point_to_rect(point: Vector2, rect_min: Vector2, rect_max: Vector2) -> Vector2:
 	return Vector2(
 		clampf(point.x, rect_min.x, rect_max.x),
 		clampf(point.y, rect_min.y, rect_max.y)
 	)
 
 
-static func _consume_cells_for_radius(
+func _consume_cells_for_radius(
 	occupied_cells: Dictionary,
 	position: Vector2,
 	radius: float,

@@ -54,7 +54,7 @@ func load_chunks_in_radius(chunk_coords: Vector2i, radius: Vector2i) -> Array[Ve
 
 func load_chunk(chunk_coords: Vector2i) -> SpaceChunk:
 	# Generate chunk
-	var chunk := SpaceChunkGenerator.generate_chunk(chunk_coords, SpaceChunkGenerator.ChunkDetailLevel.FULL)
+	var chunk := SpaceChunkGenerator.instance.generate_chunk(chunk_coords, SpaceChunkGenerator.ChunkDetailLevel.FULL)
 
 	# Load the chunk
 	loaded_chunks[chunk.coordinates] = chunk
