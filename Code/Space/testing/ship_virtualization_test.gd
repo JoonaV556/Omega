@@ -1,5 +1,7 @@
 extends Node
 
+@export var player_ctr: SpaceShipController
+
 func _ready() -> void:
 	
 	var ship := SpaceShip.new()
@@ -28,3 +30,5 @@ func _ready() -> void:
 	#viz.ship = ship_b
 	#
 	#get_tree().current_scene.call_deferred("add_child", viz)
+
+	

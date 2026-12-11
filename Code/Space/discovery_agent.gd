@@ -1,17 +1,9 @@
 class_name DiscoveryAgent
-extends Node
-
-var discovered_chunk_coords: Dictionary[Vector2i, bool]
+extends ShipModule
 
 
-signal on_chunk_discovered(chunk: SpaceChunk)
+var discovered_bodies: Dictionary[Vector3i, bool] = {}
 
 
-func discover(chunk: SpaceChunk):
-	if discovered_chunk_coords.has(chunk.coordinates):
-		return
-
-	discovered_chunk_coords[chunk.coordinates] = true
-
-	print('Discovered chunk %s.' % [chunk.coordinates])
-	on_chunk_discovered.emit(chunk)
+func discover_body(body_id: Vector3i):
+	discovered_bodies[body_id] = true

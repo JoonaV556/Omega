@@ -1,10 +1,15 @@
 class_name SpaceShipController
 extends RigidBody2D
 
+
+signal on_ship_init(ship: SpaceShip)
+
+
 enum SteeringMode {
 	STEER_TOWARDS_POSITION,
 	STEER_TOWARDS_DIRECTION
 }
+
 
 @export_group("General")
 @export var override_max_speed: bool = false
@@ -22,6 +27,7 @@ enum SteeringMode {
 
 @export_group("Weapons")
 @export var guns: Array[Gun2D]
+
 
 ## Reference to the virtual spaceship instance.
 var ship_id: int = -1
@@ -52,8 +58,10 @@ func _ready() -> void:
 		_is_probably_editor_placed = true
 		ship_id = SpaceshipManager.register_ship(SpaceShip.new())
 
+		on_ship_init.emit(SpaceshipManager.get_ship(ship_id))
+
 	# Make sure editor-placed spaceship nodes are recognized as loaded by chunk renderer
-	var ship: SpaceShip = SpaceshipManager.get_ship(ship_id)
+	ship = SpaceshipManager.get_ship(ship_id)
 	if !SpaceChunkRenderer.is_loaded(ship):
 		ship.name = self.name
 		SpaceChunkRenderer.mark_loaded(ship, self)

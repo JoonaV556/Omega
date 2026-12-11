@@ -1596,23 +1596,34 @@ implement way to move virtualized spaceship in space, without a spaceship contro
 
     ✔ test @done(26-12-07 02:59)
 
-- Ships can scan nearby planets to discover them
+    ✔ player can scan bodies @done(26-12-11 20:21)
+        ✔ discoveryagent @done(26-12-08 21:08)
+            ✔ discovereed bodies @done(26-12-08 21:08)
 
-    - player can scan bodies
-        discoveryagent
-            discovereed bodies
+            ✔ discover_body(body id) @done(26-12-08 21:08)
 
-            discover_body(body id)
+        ✔ add da to player ship @done(26-12-11 18:54)
+            ✔ shipcontrol @done(26-12-11 18:47)
+                ✔ signal on_ship_init(ship: SpaceShip) @done(26-12-11 18:47)
 
-        test script - player ship
-            add init discoveryagent
+            ✔ player ship has discoveryagent @done(26-12-11 18:52)
+                ✔ add test node player_discovery_test to player ship @done(26-12-11 18:52)
+                
+                ✔ pdt @done(26-12-11 18:52)
+                    ✔ func add_da @done(26-12-11 18:52)
+                        ✔ add da to player ship @done(26-12-11 18:52)
 
-        2d scanner 
-            send scanned body ids to DA
+            ✔ connect on_ship_init to test node @done(26-12-11 18:54)
 
-            send entered chunks to DA
+        ✔ 2d scanner sends survey data to ships DA @done(26-12-11 20:21)
+            ✔ class ship_instance_proxy @done(26-12-11 20:01)
+                ✔ func call_func_on_module(mod name, func name, param) @done(26-12-11 20:01)
+s
+            ✔ connect scanner scanned to proxy.call_func @done(26-12-11 20:21)
 
-    - virtualized ships can discover chunks and bodies
+    add - virtualized ships can scan & discover bodies
+
+    add  - scan key to key keymap doc ui
 
     
 

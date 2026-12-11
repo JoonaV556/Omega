@@ -20,9 +20,11 @@
 [ext_resource type="LabelSettings" uid="uid://cfjb0jjtmfohv" path="res://Resources/UI/label_settings_overlay_transparent.tres" id="15_551uo"]
 [ext_resource type="Script" uid="uid://dkiiopqap8m14" path="res://Code/Space/omega_ui.gd" id="15_gu1vu"]
 [ext_resource type="Script" uid="uid://bvauvrtpif65y" path="res://Code/Space/player_ship_input.gd" id="15_l3iv5"]
+[ext_resource type="Script" uid="uid://cv0pw5pd1d3an" path="res://Code/Space/testing/player_discovery_test.gd" id="16_1ptot"]
 [ext_resource type="Theme" uid="uid://bf1p3fspe0340" path="res://Resources/UI/theme_globa.tres" id="16_gsxhu"]
 [ext_resource type="Script" uid="uid://ev6ok1ppu5jg" path="res://Code/Space/limboai_tasks/task_fly_to.gd" id="16_i2a4i"]
 [ext_resource type="Script" uid="uid://cxhd4hqfa1osn" path="res://Code/Other/close_app_debug.gd" id="17_gsxhu"]
+[ext_resource type="Script" uid="uid://bkwo747cwgho4" path="res://Code/Space/ship_instance_proxy.gd" id="17_irr3p"]
 [ext_resource type="PackedScene" uid="uid://cshuce513ed8u" path="res://Scenes/Space/collidable_stellar_object_2d_planet_generic.tscn" id="17_mqia6"]
 [ext_resource type="Texture2D" uid="uid://cmaqsrwp7qen0" path="res://Resources/UI/texture_selected_object_overlay.tres" id="17_vt7fa"]
 [ext_resource type="Script" uid="uid://rd1dchgc0l82" path="res://Code/test/debug_draw_grid.gd" id="18_83a0a"]
@@ -36,7 +38,7 @@
 [ext_resource type="Script" uid="uid://bvjhuttqbicme" path="res://Code/Space/origin_shifter.gd" id="22_1kytk"]
 [ext_resource type="LabelSettings" uid="uid://m6hesa76v3ph" path="res://Resources/UI/label_settings_default.tres" id="22_5ohbi"]
 [ext_resource type="StyleBox" uid="uid://bcpnt4m5gw7ys" path="res://Resources/UI/style_box_panel_background.tres" id="23_28gtx"]
-[ext_resource type="Script" uid="uid://c2dcn87ckklk3" path="res://Code/Space/discovery_agent.gd" id="23_mqia6"]
+[ext_resource type="Script" uid="uid://c2dcn87ckklk3" path="res://Code/Space/node_discovery_agent.gd" id="23_mqia6"]
 [ext_resource type="Script" uid="uid://b8524337d5kmn" path="res://Code/Space/object_info_label.gd" id="24_vt7fa"]
 [ext_resource type="Script" uid="uid://cct8l480asbuf" path="res://Code/Other/label_build_version.gd" id="25_yxer7"]
 [ext_resource type="Script" uid="uid://bk15b854bjoo5" path="res://Code/Space/current_location_label.gd" id="28_w03s2"]
@@ -976,6 +978,13 @@ script = ExtResource("15_1g581")
 scan_radius_pixels = 5000.0
 metadata/_custom_type_script = "uid://cqp2ml2q12bct"
 
+[node name="test - add disc_ agent" type="Node" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=1736357103]
+script = ExtResource("16_1ptot")
+
+[node name="ShipInstanceProxy" type="Node" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=1233527906]
+script = ExtResource("17_irr3p")
+metadata/_custom_type_script = "uid://bkwo747cwgho4"
+
 [node name="NPC Ship" type="RigidBody2D" parent="CanvasLayer - Gameworld" unique_id=1429536951]
 position = Vector2(-323, -469)
 gravity_scale = 0.0
@@ -1497,6 +1506,7 @@ script = ExtResource("36_l8f3a")
 [node name="Node - ship virtualization test" type="Node" parent="." unique_id=2091309838]
 script = ExtResource("39_c6gcs")
 
+[connection signal="on_ship_init" from="CanvasLayer - Gameworld/Ship - Player" to="CanvasLayer - Gameworld/Ship - Player/test - add disc_ agent" method="add_discovery_agent"]
 [connection signal="on_chunk_changed" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="SpaceChunkLoader" method="update_chunks" unbinds=2]
 [connection signal="on_current_chunk_changed" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="Omega UI/CanvasLayer - Omega UI/Omega UI/Label - Current Location" method="set_location"]
 [connection signal="on_init" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="SpaceChunkRenderer" method="init"]
@@ -1505,6 +1515,7 @@ script = ExtResource("39_c6gcs")
 [connection signal="on_init" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="SpaceChunkLoader" method="init" unbinds=2]
 [connection signal="on_origin_shift" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="SpaceChunkRenderer" method="update_render_origin"]
 [connection signal="on_origin_shift_position_treshold_exceeded" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="OriginShifter" method="origin_shift"]
+[connection signal="on_scanned" from="CanvasLayer - Gameworld/Ship - Player/DiscoveryScanner2D" to="CanvasLayer - Gameworld/Ship - Player/ShipInstanceProxy" method="call_func_on_module" binds= [&"DiscoveryAgent", &"discover_body"]]
 [connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid" method="queue_free"]
 [connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid2/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid2" method="queue_free"]
 [connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid3/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid3" method="queue_free"]
