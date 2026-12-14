@@ -12,11 +12,14 @@ enum ChunkDetailLevel {
 static var instance: SpaceChunkGenerator
 
 
-const _seed: int = 123
+const SEED: int = 123
 
-const _default_system_odds: float = 0.2
+const DEFAULT_SYSTEM_ODDS: float = 0.2
 
-var _chunk_cache: Array[SpaceChunk]
+const  CHUNK_CACHE_SIZE: int = 100
+
+## Cache of full detail chunk objects
+var _chunk_cache: Array[SpaceChunk] = []
 
 
 class generator_params:
@@ -65,191 +68,6 @@ func _ready() -> void:
 
 	instance = self
 
-
-func generate_chunk(
-	coords: Vector2i, 
-	detail_level: ChunkDetailLevel = ChunkDetailLevel.FULL,
-	params: generator_params = SpaceGlobals.get_chunk_generator_params()
-	) -> SpaceChunk:
-
-	# Ensure chunk stays same across platforms with same seed
-	var chunk_rng := RandomNumberGenerator.new()
-	var chunk_hash = hash(Vector3i(coords.x, coords.y, _seed))
-	chunk_rng.seed = chunk_hash
-	
-	var chunk := SpaceChunk.new(coords)
-
-	# Decide if chunk belongs to a galaxy
-	var gal := _generate_galaxy(coords, params.chunk_belongs_to_galaxy_odds)
-
-	if gal:
-		chunk.galaxy = gal
-
-	# Decide if has system
-	var system_odds: float = params.has_system_odds_no_galaxy if !gal else params.has_system_odds_in_galaxy
-
-	var has_system = chunk_rng.randf() <= system_odds
-	
-	# Generate empty system
-	if has_system:
-		var system := System.new(_generate_random_name(chunk_rng))
-		chunk.system = system
-
-	# Return with low detail
-	if detail_level == ChunkDetailLevel.LOW:
-		return chunk
-
-	# Decide if chunk has bodies
-	var has_bodies := chunk_rng.randf() <= (100.0 if has_system else params.has_bodies_odds_without_system)
-
-	if !has_bodies:
-		return chunk
-
-	# Generate orbital structure (strictly data, which bodies orbit which etc.)
-	var bodies := generate_bodies(
-		chunk_hash,
-		params.bodies_per_system_min if has_system else params.bodies_without_system_min,
-		params.bodies_per_system_max if has_system else params.bodies_without_system_max,
-		params
-		)
-
-	# Decide orbital center position (Position in chunk where bodies orbit around)
-	var _orbital_center_position := get_random_point_in_inner_square(
-		params.chunk_size_pixels,
-		chunk_rng,
-		0.5
-	)
-
-	# Assign primary object for system
-	if has_system:
-		chunk.system.primary_object = bodies[0]
-		chunk.system.primary_object_position = _orbital_center_position
-
-	# Assign orbital center
-	chunk.orbital_center_position = _orbital_center_position
-
-	# Return with medium detail
-	if detail_level == ChunkDetailLevel.MEDIUM:
-		return chunk
-
-	# Print bodies
-	if !bodies.is_empty():
-		print('Bodies pre-orbit assignment: ')
-		for n in range(bodies.size()):
-			var _body = bodies[n]
-			print('\n%s' % [_body.name])
-
-	# Decide sizes of orbits
-	var bodies_root := _generate_orbits(
-		bodies,
-		 _orbital_center_position, 
-		 chunk_rng,
-		 params
-	 )
-		
-	# Decide sizes of the bodies
-	generate_body_sizes(
-		bodies_root,
-		_orbital_center_position,
-		chunk_rng,
-		params
-	)
-	
-	# Assign spin speeds and velocities for bodies
-	assign_spins_and_velocities(
-		bodies_root,
-		chunk_rng,
-		params
-	)
-	
-	print('Generated chunk %s with following orbital structure: ' % [coords])
-	print_orbital_structure(bodies_root)
-
-	if coords == Vector2i(1005, 1000):
-		print("asd")
-
-	# Assign bodies to chunk 
-	chunk.bodies_root = bodies_root
-
-	
-
-	return chunk
-
-
-func assign_spins_and_velocities(
-	root: OrbitalBody,
-	rng: RandomNumberGenerator,
-	params: generator_params = SpaceGlobals.get_chunk_generator_params()
-	):
-	# Use a randomized root velocity as the baseline for every orbiting body.
-	var base_velocity := rng.randf_range(
-		params.root_min_orbital_velocity,
-		params.root_max_orbital_velocity
-	)
-	
-	root.orbital_velocity = base_velocity
-	root.spin_speed = rng.randf_range(
-		params.body_min_spin_speed,
-		params.body_max_spin_speed
-	)
-
-	var minimum_distance := maxf(params.minimum_orbit_radius, 0.001)
-	var orbit_levels := root.get_orbit_levels_num()
-
-	# Scale orbital and spin rates down as bodies get farther from the center.
-	for level in range(orbit_levels):
-		for body: OrbitalBody in root.get_bodies_on_orbit_level(level):
-			var distance_scale := minimum_distance / maxf(
-				body.get_accumulated_orbit_radius(),
-				minimum_distance
-			)
-
-			body.orbital_velocity = base_velocity * params.orbital_velocity_scale * distance_scale
-			
-			body.spin_speed = rng.randf_range(
-				params.body_min_spin_speed,
-				params.body_max_spin_speed
-			) * distance_scale
-
-
-func generate_body_sizes(
-	root: OrbitalBody,
-	orbital_center_position: Vector2,
-	rng: RandomNumberGenerator,
-	params: generator_params = SpaceGlobals.get_chunk_generator_params()
-	):
-
-	# Calculate distance to closest chunk edge
-	var _center_edge_distance := _get_distance_to_closest_chunk_edge(
-		orbital_center_position,
-		params.chunk_size_pixels
-	)
-
-	# Assign size to root body before sizing its descendants.
-	if root is PhysicalBody:
-		_generate_body_size(
-			root as PhysicalBody,
-			rng,
-			_center_edge_distance,
-			params
-		)
-
-	# Assign sizes to child bodies from the root outward, ascending towards the deepest level.
-	var orbit_levels := root.get_orbit_levels_num()
-
-	for level in range(orbit_levels):
-		var bodies_on_level := root.get_bodies_on_orbit_level(level)
-
-		for body: OrbitalBody in bodies_on_level:
-			if body is not PhysicalBody:
-				continue
-
-			_generate_body_size(
-				body as PhysicalBody,
-				rng,
-				_center_edge_distance,
-				params
-			)
 
 
 ## NOTE: may remove bodies in the orbital hierarchy if they dont fit inside the chunk bounds
@@ -553,75 +371,6 @@ func _body_limit_orbit_radius(
 	return radius_limiters.min()
 
 
-## Generates an orbital structure (orbital bodies orbiting each other). Returns the root body other bodies orbit around. Does not generate orbit radiuses or body sizes.
-func generate_bodies(
-		bodies_seed: int,
-		bodies_min: int,
-		bodies_max: int,
-		params: generator_params = SpaceGlobals.get_chunk_generator_params()
-	) -> Array[OrbitalBody]:
-
-	var bodies: Array[OrbitalBody] = []
-
-	# Ensure bodies stay consistent with seed
-	var rng := RandomNumberGenerator.new()
-	rng.seed = bodies_seed
-
-	# Decide number of bodies
-	var body_count_mean := (bodies_min + bodies_max) / 2.0
-	var body_count_std_dev := (bodies_max - bodies_min) / (2.0 * 2.576)
-	var num_bodies_to_generate := clampi(
-		roundi(rng.randfn(body_count_mean, body_count_std_dev)),
-		bodies_min,
-		bodies_max
-	)
-
-	# No bodies
-	if num_bodies_to_generate <= 0:
-		return bodies
-
-	# Decide if bodies orbit each other around an empty center, or if the center is a physical body 
-	var empty_center := rng.randf() <= params.orbit_around_empty_center_odds
-
-	var root: OrbitalBody
-
-	# Create root
-	if empty_center:
-		root = OrbitalBody.new(
-			_generate_random_name(rng)
-		)
-	else:
-		root = PhysicalBody.new(
-			_generate_random_name(rng)
-		)
-	root.body_idx = 0
-	bodies.append(root)
-
-	# Generate rest of the bodies
-	for body_idx: int in range(1, num_bodies_to_generate):
-		# Create body
-		## TODO - randomize body type here in future to introduce new types (stars, planets, gas giants etc.)
-		var body := PhysicalBody.new(
-			_generate_random_name(rng)
-		)
-
-		body.body_idx = body_idx # Assign indexes to bodies based on order they are generated
-
-		bodies.append(body)
-
-	return bodies
-
-
-func print_orbital_structure(root: OrbitalBody) -> void:
-	if root == null:
-		print("\nOrbital structure: no bodies generated")
-		return
-
-	print("\nPrinting orbital structure:")
-	print("Orbital structure root: %s" % [root.name])
-	_print_orbital_children(root, 1)
-
-
 func _print_orbital_children(parent: OrbitalBody, depth: int) -> void:
 	for body: OrbitalBody in parent.orbiting_children:
 		var indentation := "  ".repeat(depth)
@@ -686,7 +435,7 @@ func _print_body_size_report(body: OrbitalBody, depth: int = 0) -> void:
 func _generate_galaxy(chunk_coords: Vector2i, galaxy_odds: float) -> Galaxy:
 	# Decide if chunk has galaxy 
 	var gal_coords := SpaceUtils.get_galaxy_space_coords(chunk_coords)
-	var gal_seed := hash(Vector4i(gal_coords.x, gal_coords.y, _seed, 1))
+	var gal_seed := hash(Vector4i(gal_coords.x, gal_coords.y, SEED, 1))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = gal_seed
 	
@@ -698,17 +447,6 @@ func _generate_galaxy(chunk_coords: Vector2i, galaxy_odds: float) -> Galaxy:
 	var gal := Galaxy.new(_generate_random_name(rng))
 
 	return gal
-
-
-func get_random_point_in_inner_square(square_dimensions: Vector2, rng: RandomNumberGenerator, inner_square_scale_ratio: float = 0.7) -> Vector2:
-	var scale_ratio := clampf(inner_square_scale_ratio, 0.0, 1.0)
-	var inner_dimensions := square_dimensions * scale_ratio
-	var inner_min := (square_dimensions - inner_dimensions) * 0.5
-
-	return Vector2(
-		rng.randf_range(inner_min.x, inner_min.x + inner_dimensions.x),
-		rng.randf_range(inner_min.y, inner_min.y + inner_dimensions.y)
-	)
 
 
 func _generate_random_name(_rng: RandomNumberGenerator = RandomNumberGenerator.new()) -> String:
@@ -818,3 +556,287 @@ func _consume_cells_for_radius(
 			if cell.y < 0 or cell.y >= grid_size.y:
 				continue
 			occupied_cells[cell] = true
+
+
+func get_random_point_in_inner_square(square_dimensions: Vector2, rng: RandomNumberGenerator, inner_square_scale_ratio: float = 0.7) -> Vector2:
+	var scale_ratio := clampf(inner_square_scale_ratio, 0.0, 1.0)
+	var inner_dimensions := square_dimensions * scale_ratio
+	var inner_min := (square_dimensions - inner_dimensions) * 0.5
+
+	return Vector2(
+		rng.randf_range(inner_min.x, inner_min.x + inner_dimensions.x),
+		rng.randf_range(inner_min.y, inner_min.y + inner_dimensions.y)
+	)
+
+
+## Returns a generated chunk object at full detail. Fetches from cache foremost. If chunk is not in cache, generates new one with passed params.
+func get_chunk(chunk_coords: Vector2i, params: generator_params = SpaceGlobals.get_chunk_generator_params() ) -> SpaceChunk:
+	
+	for c: SpaceChunk in _chunk_cache:
+		if c.coordinates == chunk_coords:
+			return c	
+
+	return generate_chunk(
+		chunk_coords,
+		ChunkDetailLevel.FULL,
+		params
+	)
+
+
+## Generates an orbital structure (orbital bodies orbiting each other). Returns the root body other bodies orbit around. Does not generate orbit radiuses or body sizes.
+func generate_bodies(
+		bodies_seed: int,
+		bodies_min: int,
+		bodies_max: int,
+		params: generator_params = SpaceGlobals.get_chunk_generator_params()
+	) -> Array[OrbitalBody]:
+
+	var bodies: Array[OrbitalBody] = []
+
+	# Ensure bodies stay consistent with seed
+	var rng := RandomNumberGenerator.new()
+	rng.seed = bodies_seed
+
+	# Decide number of bodies
+	var body_count_mean := (bodies_min + bodies_max) / 2.0
+	var body_count_std_dev := (bodies_max - bodies_min) / (2.0 * 2.576)
+	var num_bodies_to_generate := clampi(
+		roundi(rng.randfn(body_count_mean, body_count_std_dev)),
+		bodies_min,
+		bodies_max
+	)
+
+	# No bodies
+	if num_bodies_to_generate <= 0:
+		return bodies
+
+	# Decide if bodies orbit each other around an empty center, or if the center is a physical body 
+	var empty_center := rng.randf() <= params.orbit_around_empty_center_odds
+
+	var root: OrbitalBody
+
+	# Create root
+	if empty_center:
+		root = OrbitalBody.new(
+			_generate_random_name(rng)
+		)
+	else:
+		root = PhysicalBody.new(
+			_generate_random_name(rng)
+		)
+	root.body_idx = 0
+	bodies.append(root)
+
+	# Generate rest of the bodies
+	for body_idx: int in range(1, num_bodies_to_generate):
+		# Create body
+		## TODO - randomize body type here in future to introduce new types (stars, planets, gas giants etc.)
+		var body := PhysicalBody.new(
+			_generate_random_name(rng)
+		)
+
+		body.body_idx = body_idx # Assign indexes to bodies based on order they are generated
+
+		bodies.append(body)
+
+	return bodies
+
+
+func print_orbital_structure(root: OrbitalBody) -> void:
+	if root == null:
+		print("\nOrbital structure: no bodies generated")
+		return
+
+	print("\nPrinting orbital structure:")
+	print("Orbital structure root: %s" % [root.name])
+	_print_orbital_children(root, 1)
+
+
+func generate_chunk(
+	coords: Vector2i, 
+	detail_level: ChunkDetailLevel = ChunkDetailLevel.FULL,
+	params: generator_params = SpaceGlobals.get_chunk_generator_params()
+	) -> SpaceChunk:
+
+	# Ensure chunk stays same across platforms with same seed
+	var chunk_rng := RandomNumberGenerator.new()
+	var chunk_hash = hash(Vector3i(coords.x, coords.y, SEED))
+	chunk_rng.seed = chunk_hash
+	
+	var chunk := SpaceChunk.new(coords)
+
+	# Decide if chunk belongs to a galaxy
+	var gal := _generate_galaxy(coords, params.chunk_belongs_to_galaxy_odds)
+
+	if gal:
+		chunk.galaxy = gal
+
+	# Decide if has system
+	var system_odds: float = params.has_system_odds_no_galaxy if !gal else params.has_system_odds_in_galaxy
+
+	var has_system = chunk_rng.randf() <= system_odds
+	
+	# Generate empty system
+	if has_system:
+		var system := System.new(_generate_random_name(chunk_rng))
+		chunk.system = system
+
+	# Return with low detail
+	if detail_level == ChunkDetailLevel.LOW:
+		return chunk
+
+	# Decide if chunk has bodies
+	var has_bodies := chunk_rng.randf() <= (100.0 if has_system else params.has_bodies_odds_without_system)
+
+	if !has_bodies:
+		return chunk
+
+	# Generate orbital structure (strictly data, which bodies orbit which etc.)
+	var bodies := generate_bodies(
+		chunk_hash,
+		params.bodies_per_system_min if has_system else params.bodies_without_system_min,
+		params.bodies_per_system_max if has_system else params.bodies_without_system_max,
+		params
+		)
+
+	# Decide orbital center position (Position in chunk where bodies orbit around)
+	var _orbital_center_position := get_random_point_in_inner_square(
+		params.chunk_size_pixels,
+		chunk_rng,
+		0.5
+	)
+
+	# Assign primary object for system
+	if has_system:
+		chunk.system.primary_object = bodies[0]
+		chunk.system.primary_object_position = _orbital_center_position
+
+	# Assign orbital center
+	chunk.orbital_center_position = _orbital_center_position
+
+	# Return with medium detail
+	if detail_level == ChunkDetailLevel.MEDIUM:
+		return chunk
+
+	# Print bodies
+	if !bodies.is_empty():
+		print('Bodies pre-orbit assignment: ')
+		for n in range(bodies.size()):
+			var _body = bodies[n]
+			print('\n%s' % [_body.name])
+
+	# Decide sizes of orbits
+	var bodies_root := _generate_orbits(
+		bodies,
+		 _orbital_center_position, 
+		 chunk_rng,
+		 params
+	 )
+		
+	# Decide sizes of the bodies
+	generate_body_sizes(
+		bodies_root,
+		_orbital_center_position,
+		chunk_rng,
+		params
+	)
+	
+	# Assign spin speeds and velocities for bodies
+	assign_spins_and_velocities(
+		bodies_root,
+		chunk_rng,
+		params
+	)
+	
+	print('Generated chunk %s with following orbital structure: ' % [coords])
+	print_orbital_structure(bodies_root)
+
+	if coords == Vector2i(1005, 1000):
+		print("asd")
+
+	# Assign bodies to chunk 
+	chunk.bodies_root = bodies_root
+
+	# Update cache
+	if _chunk_cache.size() >= CHUNK_CACHE_SIZE:
+		_chunk_cache.pop_front()
+
+	_chunk_cache.push_back(chunk)
+
+	return chunk
+
+
+func assign_spins_and_velocities(
+	root: OrbitalBody,
+	rng: RandomNumberGenerator,
+	params: generator_params = SpaceGlobals.get_chunk_generator_params()
+	):
+	# Use a randomized root velocity as the baseline for every orbiting body.
+	var base_velocity := rng.randf_range(
+		params.root_min_orbital_velocity,
+		params.root_max_orbital_velocity
+	)
+	
+	root.orbital_velocity = base_velocity
+	root.spin_speed = rng.randf_range(
+		params.body_min_spin_speed,
+		params.body_max_spin_speed
+	)
+
+	var minimum_distance := maxf(params.minimum_orbit_radius, 0.001)
+	var orbit_levels := root.get_orbit_levels_num()
+
+	# Scale orbital and spin rates down as bodies get farther from the center.
+	for level in range(orbit_levels):
+		for body: OrbitalBody in root.get_bodies_on_orbit_level(level):
+			var distance_scale := minimum_distance / maxf(
+				body.get_accumulated_orbit_radius(),
+				minimum_distance
+			)
+
+			body.orbital_velocity = base_velocity * params.orbital_velocity_scale * distance_scale
+			
+			body.spin_speed = rng.randf_range(
+				params.body_min_spin_speed,
+				params.body_max_spin_speed
+			) * distance_scale
+
+
+func generate_body_sizes(
+	root: OrbitalBody,
+	orbital_center_position: Vector2,
+	rng: RandomNumberGenerator,
+	params: generator_params = SpaceGlobals.get_chunk_generator_params()
+	):
+
+	# Calculate distance to closest chunk edge
+	var _center_edge_distance := _get_distance_to_closest_chunk_edge(
+		orbital_center_position,
+		params.chunk_size_pixels
+	)
+
+	# Assign size to root body before sizing its descendants.
+	if root is PhysicalBody:
+		_generate_body_size(
+			root as PhysicalBody,
+			rng,
+			_center_edge_distance,
+			params
+		)
+
+	# Assign sizes to child bodies from the root outward, ascending towards the deepest level.
+	var orbit_levels := root.get_orbit_levels_num()
+
+	for level in range(orbit_levels):
+		var bodies_on_level := root.get_bodies_on_orbit_level(level)
+
+		for body: OrbitalBody in bodies_on_level:
+			if body is not PhysicalBody:
+				continue
+
+			_generate_body_size(
+				body as PhysicalBody,
+				rng,
+				_center_edge_distance,
+				params
+			)

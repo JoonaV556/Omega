@@ -1622,7 +1622,7 @@ s
             ✔ connect scanner scanned to proxy.call_func @done(26-12-11 20:21)
 
     add - virtualized ships can scan & discover bodies
-        make scr singleton
+        ✔ make scr singleton @done(26-12-13 19:25)
             ✔ make singleton node @done(26-12-11 23:57)
 
             ✔ refactor referencing classes to use singleton @done(26-12-12 00:00)
@@ -1631,29 +1631,30 @@ s
 
             ✔ test @done(26-12-12 00:05)
 
-            fix 
-                classes refercing scr singleton in _ready() causing errors since scr is not yet ready
-                    make scr autoload with different name so node is already loaded in _ready
+            ✔ fix @done(26-12-13 19:25)
+                ✔ classes refercing scr singleton in _ready() causing errors since scr is not yet ready @done(26-12-13 19:25)
+                    ✔ make scr autoload with different name so node is already loaded in _ready @done(26-12-13 19:25)
 
-        scr
-            array chunkcache s100
+        ✔ scr @done(26-12-14 19:33)
+            ✔ array chunkcache s100 @done(26-12-14 19:25)
 
-            add generated chunks to cache
+            ✔ add generated chunks to cache @done(26-12-14 19:25)
 
-            if cache full
-                pop front 
-                push back new chunk
+            ✔ if cache full @done(26-12-14 19:26)
+                ✔ pop front @done(26-12-14 19:26)
+                ✔ push back new chunk @done(26-12-14 19:26)
 
-            func get_chunk_full_detail
-                get from cache
+            ✔ func get_chunk_full_detail @done(26-12-14 19:33)
+                ✔ get from cache @done(26-12-14 19:33)
                 
-                if not in cache, generate new one
+                ✔ if not in cache, generate new one @done(26-12-14 19:33)
 
         shipmodule discoveryscanner
             signal on_body_scanned    
 
             func scan
                 scans all bodies in chunk 
+                    get bodies by testing scg get_chunk()
 
     add  - scan key to key keymap doc ui
 

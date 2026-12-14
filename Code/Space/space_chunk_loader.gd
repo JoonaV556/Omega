@@ -17,7 +17,7 @@ var origin_chunk_coords: Vector2i
 
 func init(initial_chunk_coords: Vector2i):
 	# init rng
-	seed(SpaceChunkGenerator._seed)
+	seed(SpaceChunkGenerator.SEED)
 
 	# Generate initial chunks
 	load_chunks_in_radius(initial_chunk_coords, chunk_generation_radius)
