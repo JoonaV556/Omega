@@ -1659,12 +1659,12 @@ s
                 ✔ scans all bodies in chunk @done(26-12-14 22:40)
                     ✔ get bodies by testing scg get_chunk() @done(26-12-14 22:40)
 
-        test script
-            create exploration npc ship
+        Implement empire scouting missions
 
-            add scanner mod 
+            ✔ class empire brain - threaded (handles decision making at empire-level) @done(26-12-15 01:55)
+                ✔ update @done(26-12-15 01:55)
 
-            add
+            
 
     add  - scan key to key keymap doc ui
 

@@ -130,10 +130,10 @@ Features pool
             ✔ Spaceship @done(26-12-05 19:55)
             ✔ Ship components @done(26-12-05 19:55)
 
-        Scouting system
-            Ships can scan nearby planets to discover them
-            Ai ships can scan planets
-            Virtualized ai ships can scan planets
+        ✔ Scouting system @done(26-12-14 22:41)
+            ✔ Ships can scan nearby planets to discover them @done(26-12-14 22:41)
+            ✔ Ai ships can scan planets @done(26-12-14 22:41)
+            ✔ Virtualized ai ships can scan planets @done(26-12-14 22:41)
 
         Empire command system
             Dispatches scouting expeditions
