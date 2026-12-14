@@ -252,7 +252,7 @@ func _generate_body_size(
 	radius_limiters.append(distance_to_chunk_edge)
 
 	# Limit by distance to siblings on other tracks
-	if !body.get_siblings().is_empty():
+	if !body.get_direct_siblings().is_empty():
 		var orbit_distance_to_nearest_sibling := body.get_distance_to_nearest_sibling_orbit_track()
 
 		if !is_inf(orbit_distance_to_nearest_sibling):
@@ -265,7 +265,7 @@ func _generate_body_size(
 
 	# Limit by distance to parents sibling orbit tracks
 	if body.orbit_parent:
-		var parent_sibs := body.orbit_parent.get_siblings()
+		var parent_sibs := body.orbit_parent.get_direct_siblings()
 
 		if !parent_sibs.is_empty():
 			# Get distance to parents closest sibling
@@ -348,7 +348,7 @@ func _body_limit_orbit_radius(
 	radius_limiters.append((0.8) * distance_to_chunk_edge)
 
 	# If parent has 3 or more siblings, ensure the radius doesnt extend over to its siblings area
-	if (body.get_siblings().size() + 1) >= 3:
+	if (body.get_direct_siblings().size() + 1) >= 3:
 		radius_limiters.append(0.8 * body.orbit_parent.get_sibling_divider_distance())
 
 	# Limit radius to 0.4 of parents orbit radius

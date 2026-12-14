@@ -33,6 +33,7 @@ func _physics_process(delta: float) -> void:
 
 
 func register_ship(ship: SpaceShip) -> int:
+	# register id
 	var id := _assigned_ids
 	registered_ships[id] = ship
 	ship_ids[ship] = id

@@ -32,7 +32,7 @@ func get_accumulated_orbit_radius() -> float:
 
 
 ## Returns siblings of the body, excluding the body itself
-func get_siblings() -> Array[OrbitalBody]:
+func get_direct_siblings() -> Array[OrbitalBody]:
 	var sibs: Array[OrbitalBody] = []
 
 	if orbit_parent == null:
@@ -48,7 +48,7 @@ func get_siblings() -> Array[OrbitalBody]:
 func get_distance_to_nearest_sibling_orbit_track() -> float:
 	var dist := INF
 
-	if get_siblings().is_empty():
+	if get_direct_siblings().is_empty():
 		return dist
 
 	# get siblings on other orbit tracks
@@ -67,7 +67,7 @@ func get_distance_to_nearest_sibling_orbit_track() -> float:
 
 
 func get_siblings_on_other_orbits() -> Array[OrbitalBody]:
-	var sibs := get_siblings()
+	var sibs := get_direct_siblings()
 
 	if sibs.is_empty():
 		return sibs
@@ -101,7 +101,7 @@ func get_other_sibling_orbits() -> Array[float]:
 func get_siblings_with_set_radiuses(min_orbit_radius: float) -> Array[OrbitalBody]:
 	var sibs_s: Array[OrbitalBody] = [] 
 
-	sibs_s = get_siblings()
+	sibs_s = get_direct_siblings()
 
 	if !sibs_s.is_empty():
 		sibs_s = sibs_s.filter(
@@ -143,7 +143,7 @@ func get_bodies_on_orbit_level(level: int) -> Array[OrbitalBody]:
 
 ## Assuming all siblings are placed evenly apart from each other on the same orbit track, returns 1/2 of the distance to a sibling, i.e the distance to the 'sibling divider line'
 func get_sibling_divider_distance() -> float:
-	var root_angle := (360.0 / (get_siblings().size() + 1.0)) / 2.0
+	var root_angle := (360.0 / (get_direct_siblings().size() + 1.0)) / 2.0
 	return orbit_radius * sin(deg_to_rad(root_angle))
 
 
@@ -193,6 +193,7 @@ func is_secondary() -> bool:
 	return orbit_parent and orbit_parent is PhysicalBody
 
 
+## Returns all bodies under this body in hierarchy, including this one.
 func get_bodies_in_hierarchy() -> Array[OrbitalBody]:
 	var bodies: Array[OrbitalBody] = [self]
 

@@ -1649,12 +1649,22 @@ s
                 
                 ✔ if not in cache, generate new one @done(26-12-14 19:33)
 
-        shipmodule discoveryscanner
-            signal on_body_scanned    
+        ✔ shipmodule @done(26-12-14 22:29)
+            ✔ add way to query ship object @done(26-12-14 22:29)
 
-            func scan
-                scans all bodies in chunk 
-                    get bodies by testing scg get_chunk()
+        ✔ shipmodule discoveryscanner @done(26-12-14 22:39)
+            ✔ signal on_body_scanned @done(26-12-14 22:39)
+
+            ✔ func scan @done(26-12-14 22:40)
+                ✔ scans all bodies in chunk @done(26-12-14 22:40)
+                    ✔ get bodies by testing scg get_chunk() @done(26-12-14 22:40)
+
+        test script
+            create exploration npc ship
+
+            add scanner mod 
+
+            add
 
     add  - scan key to key keymap doc ui
 

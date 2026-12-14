@@ -88,6 +88,7 @@ func get_max_speed_mps() -> float:
 func add_module(mod: ShipModule):
 	if !modules.has(mod):
 		modules.append(mod)
+		mod.ship = self
 
 
 func get_module(mod_name: StringName) -> ShipModule:
