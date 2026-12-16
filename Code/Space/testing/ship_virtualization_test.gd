@@ -31,4 +31,17 @@ func _ready() -> void:
 	#
 	#get_tree().current_scene.call_deferred("add_child", viz)
 
+	# Test empire scouting expeditions
+	var emp := EmpireBrain.new()
+	
+	var scout := SpaceShip.new()
+	scout.position_tracker.set_position(Vector2i(1000, 1000), SpaceGlobals.chunk_size_pixels / 2.0)
+	SpaceshipManager.register_ship(scout)
+
+	# Share scout discoveries
+	var dsc := DiscoveryScanner.new()
+	scout.add_module(dsc)
+	dsc.on_chunk_scanned.connect(emp.share_discovered_chunk)
+
+
 	

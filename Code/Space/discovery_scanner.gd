@@ -6,6 +6,7 @@ extends ShipModule
 
 
 signal on_scanned(body_id: Vector3i)
+signal on_chunk_scanned(chunk: Vector2i)
 
 
 func scan():
@@ -22,3 +23,5 @@ func scan():
     for b in c_bodies:
         on_scanned.emit(b)
         print("virtual d scanner scanned body: " % [b.name])
+
+    on_chunk_scanned.emit(chunk.coordinates)

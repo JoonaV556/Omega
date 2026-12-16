@@ -1664,6 +1664,24 @@ s
             ✔ class empire brain - threaded (handles decision making at empire-level) @done(26-12-15 01:55)
                 ✔ update @done(26-12-15 01:55)
 
+            ✔ track chunks scouted by empire @done(26-12-16 19:07)
+                
+                ✔ d scanner @done(26-12-16 18:58)
+                    ✔ signal on_chunk scanned @done(26-12-16 18:58)
+                        ✔ emit @done(26-12-16 18:58)
+
+                ✔ empire brain @done(26-12-16 19:00)
+                    ✔ scouted chunks dict @done(26-12-16 19:00)
+
+                ✔ test @done(26-12-16 19:07)
+                    ✔ create empire @done(26-12-16 19:06)
+                    ✔ create scout ship @done(26-12-16 19:06)
+
+                    ✔ connect chunks scanned by scout ship to empire brain @done(26-12-16 19:06)
+
+            
+
+            
             
 
     add  - scan key to key keymap doc ui
