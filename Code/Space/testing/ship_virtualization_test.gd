@@ -38,7 +38,7 @@ func _ready() -> void:
 	scout.position_tracker.set_position(Vector2i(1000, 1000), SpaceGlobals.chunk_size_pixels / 2.0)
 	SpaceshipManager.register_ship(scout)
 
-	# Share scout discoveries
+	# Share scout discoveries with
 	var dsc := DiscoveryScanner.new()
 	scout.add_module(dsc)
 	dsc.on_chunk_scanned.connect(emp.share_discovered_chunk)

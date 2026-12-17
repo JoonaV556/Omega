@@ -1621,7 +1621,7 @@ implement way to move virtualized spaceship in space, without a spaceship contro
 s
             ✔ connect scanner scanned to proxy.call_func @done(26-12-11 20:21)
 
-    add - virtualized ships can scan & discover bodies
+    ✔ add - virtualized ships can scan & discover bodies @done(26-12-17 18:44)
         ✔ make scr singleton @done(26-12-13 19:25)
             ✔ make singleton node @done(26-12-11 23:57)
 
@@ -1678,8 +1678,35 @@ s
                     ✔ create scout ship @done(26-12-16 19:06)
 
                     ✔ connect chunks scanned by scout ship to empire brain @done(26-12-16 19:06)
+    
 
-            
+
+✔ Empire brain - Update scouting plan @done(26-12-17 19:55)
+    ✔ class command module @done(26-12-17 18:50)
+        ✔ func update @done(26-12-17 18:50)
+    
+    ✔ scouting module @done(26-12-17 18:50)
+
+    ✔ empire brain @done(26-12-17 18:50)
+        ✔ init scouting module @done(26-12-17 18:50)
+
+    ✔ Array owned chunks @done(26-12-17 18:54)
+
+    ✔ Update chunks to scout @done(26-12-17 19:55)
+        ✔ create new bubbles for owned chunks without bubbles @done(26-12-17 19:21)
+
+        ✔ scouting_bubble @done(26-12-17 19:41)
+            ✔ radius = 1 @done(26-12-17 19:41)
+
+            ✔ increase_bubble_size_tresholds @done(26-12-17 19:41)
+
+            ✔ if radius = 0 or 80+% of chunks in radius are scouted @done(26-12-17 19:41)
+                ✔ increase bubble size @done(26-12-17 19:41)
+
+        ✔ update @done(26-12-17 19:41)
+
+
+Empire - send npc ships on scouting missions
 
             
             
