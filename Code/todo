@@ -1708,7 +1708,29 @@ s
 
 Empire - send npc ships on scouting missions
 
+    ✔ brain @done(26-12-18 00:53)
+        ✔ get scout mod @done(26-12-18 00:53)
+
+    ✔ make ships available for scouting tasks @done(26-12-18 01:20)
+        ✔ class ship pool @done(26-12-18 01:16)
+            ✔ free @done(26-12-18 01:16)
+
+            ✔ reserved @done(26-12-18 01:16)
             
+            ✔ func take @done(26-12-18 01:16)
+
+            ✔ func return @done(26-12-18 01:16)
+
+        ✔ sm @done(26-12-18 01:17)
+            ✔ scout ship pool @done(26-12-18 01:17)
+
+        ✔ test @done(26-12-18 01:19)
+            ✔ add ship to pool @done(26-12-18 01:19)
+
+    send ships on missions 
+
+
+    
             
 
     add  - scan key to key keymap doc ui

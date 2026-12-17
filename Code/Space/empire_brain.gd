@@ -6,6 +6,8 @@ var scouted_chunks: Dictionary[Vector2i, bool] = {}
 
 var owned_chunks: Array[Vector2i]
 
+var scouting_module: ScoutingModule
+
 var _command_modules: Array[CommandModule]
 
 
@@ -14,7 +16,9 @@ func _init() -> void:
 
     _command_modules = []
 
-    add_module(ScoutingModule.new())
+    var sm := ScoutingModule.new()
+    scouting_module = sm
+    add_module(sm)
 
 
 func _throttled_update(delta: float) -> void:

@@ -9,6 +9,9 @@ const GROW_BUBBLE_TRESHOLD: float = 0.8
 var unscouted_chunks: Dictionary[Vector2i, bool]
 
 
+var ship_pool: ShipPool
+
+
 ## root chunk, radius
 var _scout_bubbles: Dictionary[Vector2i, int]
 
@@ -16,6 +19,7 @@ var _scout_bubbles: Dictionary[Vector2i, int]
 func _init() -> void:
 	_scout_bubbles = {}
 	unscouted_chunks = {}
+	ship_pool = ShipPool.new()
 
 
 func _update(delta: float):
