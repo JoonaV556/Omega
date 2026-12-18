@@ -2,12 +2,19 @@ class_name ScoutingModule
 extends CommandModule
 
 
+## Handles empire-level decision-making related to exploration and scouting of unknown chunks near owned chunks. 
+## Decides which chunks warrant scouting and dispatches NPC ships on scouting missions.
+
+
 ## When ratio of chunks already scouted in a bubble exceeds this treshold, bubble size is increased
 const GROW_BUBBLE_TRESHOLD: float = 0.8
+
+const MAX_CONCURRENT_SCOUT_MISSIONS: int = 3
 
 
 var unscouted_chunks: Dictionary[Vector2i, bool]
 
+var active_scout_missions: Dictionary[Vector2i, CommandMission]
 
 var ship_pool: ShipPool
 
@@ -20,9 +27,15 @@ func _init() -> void:
 	_scout_bubbles = {}
 	unscouted_chunks = {}
 	ship_pool = ShipPool.new()
+	active_scout_missions = {}
 
 
-func _update(delta: float):
+func _update(_delta: float):
+	_update_target_chunks()
+	_update_scouting_missions()
+
+
+func _update_target_chunks():
 	# Create new bubbles for owned chunks
 	for owned_c in brain.owned_chunks:
 		if !_scout_bubbles.has(owned_c):
@@ -58,6 +71,51 @@ func _update(delta: float):
 		# Increase bubble size if enough chunks are already scouted
 		if (scouted_num / chunks_num) >= GROW_BUBBLE_TRESHOLD:
 			_scout_bubbles[bubble_coordinate] += 1
+
+
+func _update_scouting_missions():
+	# Remove completed missions
+	var mission_chunks := active_scout_missions.keys().duplicate()
+
+	for chunk: Vector2i in mission_chunks:
+		if active_scout_missions[chunk].is_complete:
+			var mission := active_scout_missions[chunk]
+
+			ship_pool.return_back(mission.ship)
+			
+			active_scout_missions.erase(chunk)
+
+	# Send scouts on new missions
+	var scouts_to_send_num := MAX_CONCURRENT_SCOUT_MISSIONS - active_scouts_num()
+
+	for mission in range(0, scouts_to_send_num):
+		# Decide target chunk
+		if unscouted_chunks.is_empty():
+			break
+
+		var chunk_candidates := unscouted_chunks.keys().duplicate()
+
+		chunk_candidates = chunk_candidates.filter( # Filter out chunks with active missions
+			func(chunk: Vector2i): return !active_scout_missions.has(chunk)
+		)
+
+		if chunk_candidates.is_empty():
+			break
+
+		var target_chunk: Vector2i = chunk_candidates.pick_random()
+
+		# Get free ship for mission
+		if !ship_pool.has_free_ships():
+			break
+		
+		var ship := ship_pool.take()
+
+		# Dispatch
+		active_scout_missions[target_chunk] = CommandMission.new(ship)
+
+
+func active_scouts_num() -> int:
+	return active_scout_missions.size()
 
 
 func is_scouting_pending(chunk: Vector2i) -> bool:

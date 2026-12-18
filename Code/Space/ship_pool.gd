@@ -12,6 +12,10 @@ func _init() -> void:
     reserved = {}
 
 
+func has_free_ships() -> bool:
+    return !free.is_empty()
+
+
 func add(ship: SpaceShip):
     var valid := !free.has(ship) and !reserved.has(ship)
 

@@ -1727,8 +1727,38 @@ Empire - send npc ships on scouting missions
         ✔ test @done(26-12-18 01:19)
             ✔ add ship to pool @done(26-12-18 01:19)
 
-    send ships on missions 
+    ✔ send ships to scout chunks @done(26-12-18 18:39)
+        ✔ sm @done(26-12-18 18:06)
+            ✔ max_concurrent_scouts_num @done(26-12-18 18:06)
 
+            ✔ ongoing_scout_missions [target chunk, mission] @done(26-12-18 18:06)
+
+        ✔ sm update missions @done(26-12-18 18:34)
+            ✔ End completed scouting missions @done(26-12-18 18:10)
+
+            ✔ Send new scouts @done(26-12-18 18:34)
+    
+        ✔ ship mission @done(26-12-18 17:59)
+            
+            ✔ signal on_complete(result) @done(26-12-18 17:59)
+        
+            ✔ ship @done(26-12-18 17:59)
+
+            ✔ is complete = false @done(26-12-18 17:59)
+
+            ✔ result = active @done(26-12-18 17:59)
+
+            ✔ result @done(26-12-18 17:59)
+                ✔ success = 0 @done(26-12-18 17:59)
+                ✔ failure = 1 @done(26-12-18 17:59)
+                ✔ active = 2 @done(26-12-18 17:59)
+
+            ✔ fucn return(result) @done(26-12-18 17:59)
+                ✔ is complete = true @done(26-12-18 17:59)
+
+    Make ships actually do scouting missions
+
+            
 
     
             
