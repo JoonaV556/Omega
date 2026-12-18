@@ -1765,6 +1765,8 @@ Empire - send npc ships on scouting missions
 
     ✔ make stars look smaller to fix parallax issue @done(26-12-18 22:41)
 
+    ✔ make stars less bright @done(26-12-19 01:40)
+
 
 Implement 2d lighting overhaul
     Add star object which casts light on nearby ships and planets

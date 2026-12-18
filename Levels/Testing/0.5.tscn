@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0wvdns5otu30"]
 
-[ext_resource type="Texture2D" uid="uid://cyojdcn4n6xb0" path="res://Assets_LICENSED/Sprites/backgrounds/background_4x4_The_hidden_fires_of_the_Flame_Nebula.png" id="1_e7mp6"]
+[ext_resource type="Texture2D" uid="uid://bkx2enlcqtxii" path="res://Assets_LICENSED/Sprites/backgrounds/background_The_hidden_fires_of_the_Flame_Nebula_dim.png" id="1_e7mp6"]
 [ext_resource type="Script" uid="uid://bdxr1200utaxm" path="res://Code/Space/camera2d_follow_target.gd" id="2_3noi0"]
 [ext_resource type="Script" uid="uid://bk5sryhfug4dp" path="res://Code/Other/camera2d_zoom.gd" id="3_d8ray"]
 [ext_resource type="Script" uid="uid://svhubkh86bxl" path="res://Code/Space/bullet2d.gd" id="4_de5av"]
@@ -113,12 +113,13 @@ layer = -2
 follow_viewport_enabled = true
 
 [node name="Parallax2D" type="Parallax2D" parent="CanvasLayer - Gameworld" unique_id=1738177845]
-scroll_scale = Vector2(0.1, 0.1)
+scroll_scale = Vector2(0.05, 0.05)
 scroll_offset = Vector2(4096, 4096)
 repeat_size = Vector2(8192, 8192)
 repeat_times = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Parallax2D" unique_id=1440431655]
+light_mask = 0
 texture = ExtResource("1_e7mp6")
 centered = false
 
