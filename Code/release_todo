@@ -110,13 +110,13 @@ Features pool
         ✔ Refactor space chunk loader to utilize new static generator class @done(26-10-13 02:12)
         ✔ Start chunk rendering / placement from world origin (0, 0) - makes stuff much simpler @done(26-10-13 02:12)
 
-☐ v0.4 - Autonomous empires & NPC spaceships
+✔ v0.4 - Autonomous empires & NPC spaceships @done(26-12-18 19:34)
     ✔ AI ship @done(26-11-13 00:10)
         ✔ Flies around a chunk @done(26-11-13 00:10)
 
     ✔ Switch to real-scale chunks (100 000 x 100 000 px) @done(26-11-13 02:14)
 
-    Empire scouting expeditions
+    ✔ Empire scouting expeditions @done(26-12-18 19:35)
 
         ✔ Ship virtualization @done(26-11-14 01:59)
             ✔ When ship enters unloaded chunk, it is virtualized @done(26-11-14 01:59)
@@ -135,7 +135,31 @@ Features pool
             ✔ Ai ships can scan planets @done(26-12-14 22:41)
             ✔ Virtualized ai ships can scan planets @done(26-12-14 22:41)
 
-        Empire command system
-            Dispatches scouting expeditions
+        ✔ Empire command system @done(26-12-18 19:35)
+            ✔ Dispatches scouting expeditions @done(26-12-18 19:35)
 
-0.4.5 - Gameplay basics release - cool music, ambience, quests, docking
+0.5 - Gameplay basics release - cool music, ambience, quests, docking
+    Immersive soundscape
+        Ambient space sound
+        Ship thruster sounds
+
+    Realistic background starscape (Adds feeling of depth & realism)
+
+    Lightning overhaul 
+        Stars cast light on planets & spaceships
+
+        Spaceships in planets shadow are less visible
+    
+    Story  / Missions 1st pass
+        Space stations & Docking 
+        
+        Character-bound journal for optional lore notes
+
+        Contract system
+            Accept missions from space stations
+
+        Primitive plotline 
+            Protagonist decides to apply for well-paid emergency contract on scouting nearby star systems for habitable planets.
+
+
+    

@@ -1756,14 +1756,21 @@ Empire - send npc ships on scouting missions
             ✔ fucn return(result) @done(26-12-18 17:59)
                 ✔ is complete = true @done(26-12-18 17:59)
 
-    Make ships actually do scouting missions
 
-            
+✔ New level for 0.5 @done(26-12-18 21:32)
 
-    
-            
 
-    add  - scan key to key keymap doc ui
+✔ Implement background starscape @done(26-12-18 22:41)
+    ✔ 1st pass @done(26-12-18 21:32)
+
+    ✔ make stars look smaller to fix parallax issue @done(26-12-18 22:41)
+
+
+Implement 2d lighting overhaul
+    Add star object which casts light on nearby ships and planets
+        Add star 
+
+        Make ships receive light from stars
 
     
 
