@@ -20,7 +20,10 @@
 [ext_resource type="Script" uid="uid://ev6ok1ppu5jg" path="res://Code/Space/limboai_tasks/task_fly_to.gd" id="18_lsdog"]
 [ext_resource type="Texture2D" uid="uid://lrls8fplpl5w" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_2.png" id="19_tgk3w"]
 [ext_resource type="Script" uid="uid://d106ew175y1va" path="res://Code/Other/health.gd" id="20_ajwjp"]
+[ext_resource type="Texture2D" uid="uid://brfdulfpk6dfr" path="res://Assets_LICENSED/Sprites/radial_gradient_32x32.png" id="21_3noi0"]
 [ext_resource type="Script" uid="uid://dkiiopqap8m14" path="res://Code/Space/omega_ui.gd" id="21_utaam"]
+[ext_resource type="OccluderPolygon2D" uid="uid://ckbo3wfslqhhf" path="res://Resources/textures/occluder_polygons/occluder_polygon_circle.tres" id="22_d8ray"]
+[ext_resource type="Texture2D" uid="uid://bu0n24sp8wal6" path="res://Resources/textures/planet_generic.tres" id="22_de5av"]
 [ext_resource type="Theme" uid="uid://bf1p3fspe0340" path="res://Resources/UI/theme_globa.tres" id="22_s1p31"]
 [ext_resource type="Texture2D" uid="uid://cmaqsrwp7qen0" path="res://Resources/UI/texture_selected_object_overlay.tres" id="23_a28w5"]
 [ext_resource type="Script" uid="uid://c7yhanfund7dm" path="res://Code/Space/map_ui.gd" id="24_xcwdo"]
@@ -44,6 +47,15 @@
 [ext_resource type="Script" uid="uid://c2dcn87ckklk3" path="res://Code/Space/node_discovery_agent.gd" id="42_ftduj"]
 [ext_resource type="Script" uid="uid://dprsbqewgld7c" path="res://Code/Space/testing/orbital_structure_test.gd" id="43_wio6l"]
 [ext_resource type="Script" uid="uid://b8152rmsy37j1" path="res://Code/Space/testing/ship_virtualization_test.gd" id="44_2tffm"]
+
+[sub_resource type="Gradient" id="Gradient_e7mp6"]
+offsets = PackedFloat32Array(0, 0.7127329)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3noi0"]
+gradient = SubResource("Gradient_e7mp6")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [sub_resource type="Resource" id="Resource_lhnto"]
 script = ExtResource("6_kdrsn")
@@ -69,19 +81,19 @@ size = Vector2(32, 57)
 
 [sub_resource type="BTAction" id="BTAction_5ohbi"]
 script = ExtResource("18_lsdog")
-target_position_nodepath = NodePath("CanvasLayer - Gameworld/Node2D - npc waypoints/wp1")
+target_position_nodepath = NodePath("CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D - npc waypoints/wp1")
 
 [sub_resource type="BTAction" id="BTAction_go2ds"]
 script = ExtResource("18_lsdog")
-target_position_nodepath = NodePath("CanvasLayer - Gameworld/Node2D - npc waypoints/wp2")
+target_position_nodepath = NodePath("CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D - npc waypoints/wp2")
 
 [sub_resource type="BTAction" id="BTAction_c6gcs"]
 script = ExtResource("18_lsdog")
-target_position_nodepath = NodePath("CanvasLayer - Gameworld/Node2D - npc waypoints/wp3")
+target_position_nodepath = NodePath("CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D - npc waypoints/wp3")
 
 [sub_resource type="BTAction" id="BTAction_y2t08"]
 script = ExtResource("18_lsdog")
-target_position_nodepath = NodePath("CanvasLayer - Gameworld/Node2D - npc waypoints/wp4")
+target_position_nodepath = NodePath("CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D - npc waypoints/wp4")
 
 [sub_resource type="BTSequence" id="BTSequence_i2a4i"]
 children = [SubResource("BTAction_5ohbi"), SubResource("BTAction_go2ds"), SubResource("BTAction_c6gcs"), SubResource("BTAction_y2t08")]
@@ -112,8 +124,25 @@ font_color = Color(1, 1, 1, 0.5254902)
 layer = -2
 follow_viewport_enabled = true
 
+[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer - Gameworld" unique_id=1037704446]
+position = Vector2(-523, -1016)
+scale = Vector2(35.68, 35.68)
+energy = 4.0
+range_layer_min = -10
+range_layer_max = 2
+shadow_enabled = true
+shadow_filter = 1
+shadow_filter_smooth = 0.6
+texture = SubResource("GradientTexture2D_3noi0")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/PointLight2D" unique_id=1594960375]
+z_index = 1
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("21_3noi0")
+
 [node name="Parallax2D" type="Parallax2D" parent="CanvasLayer - Gameworld" unique_id=1738177845]
-scroll_scale = Vector2(0.05, 0.05)
+light_mask = 0
+scroll_scale = Vector2(0.02, 0.02)
 scroll_offset = Vector2(4096, 4096)
 repeat_size = Vector2(8192, 8192)
 repeat_times = 2
@@ -123,14 +152,17 @@ light_mask = 0
 texture = ExtResource("1_e7mp6")
 centered = false
 
-[node name="Camera2D" type="Camera2D" parent="CanvasLayer - Gameworld" unique_id=1197669881]
+[node name="Node2D - Ambient light modulate root" type="Node2D" parent="CanvasLayer - Gameworld" unique_id=1880153857]
+modulate = Color(0.2231029, 0.2231029, 0.22310284, 1)
 
-[node name="Camera2DFollowTarget" type="Node" parent="CanvasLayer - Gameworld/Camera2D" unique_id=377611598 node_paths=PackedStringArray("target")]
+[node name="Camera2D" type="Camera2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=1197669881]
+
+[node name="Camera2DFollowTarget" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Camera2D" unique_id=377611598 node_paths=PackedStringArray("target")]
 script = ExtResource("2_3noi0")
 target = NodePath("../../Ship - Player")
 metadata/_custom_type_script = "uid://bdxr1200utaxm"
 
-[node name="Camera2DZoom" type="Node" parent="CanvasLayer - Gameworld/Camera2D" unique_id=1483938491 node_paths=PackedStringArray("camera")]
+[node name="Camera2DZoom" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Camera2D" unique_id=1483938491 node_paths=PackedStringArray("camera")]
 script = ExtResource("3_d8ray")
 camera = NodePath("..")
 zoom_step = 0.2
@@ -138,7 +170,7 @@ use_dynamic_zoom_step = true
 min_zoom = Vector2(0.001, 0.001)
 metadata/_custom_type_script = "uid://bk5sryhfug4dp"
 
-[node name="Bullet2D prefab - Starship Laser" type="Node2D" parent="CanvasLayer - Gameworld" unique_id=656035721]
+[node name="Bullet2D prefab - Starship Laser" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=656035721]
 visible = false
 position = Vector2(-52, -18)
 script = ExtResource("4_de5av")
@@ -146,11 +178,11 @@ hit_and_damage_layers = 1
 impact_effects = Array[ExtResource("5_ej7uo")]([SubResource("Resource_lhnto"), SubResource("Resource_17350")])
 metadata/_custom_type_script = "uid://svhubkh86bxl"
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Bullet2D prefab - Starship Laser" unique_id=221652568]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Bullet2D prefab - Starship Laser" unique_id=221652568]
 position = Vector2(0, 7)
 texture = SubResource("AtlasTexture_yp573")
 
-[node name="Ship - Player" type="RigidBody2D" parent="CanvasLayer - Gameworld" unique_id=38539155 node_paths=PackedStringArray("guns")]
+[node name="Ship - Player" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=38539155 node_paths=PackedStringArray("guns")]
 gravity_scale = 0.0
 script = ExtResource("9_l2t4v")
 override_max_speed = true
@@ -160,50 +192,50 @@ backward_thruster_force = 150.0
 guns = [NodePath("Gun2D")]
 metadata/_custom_type_script = "uid://cchvsnfh6tt62"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=488211328]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=488211328]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_pb00k")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=1262590524]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=1262590524]
 position = Vector2(0, -3)
 texture = ExtResource("10_vjuwx")
 
-[node name="Gun2D" type="Node2D" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=1814902854 node_paths=PackedStringArray("projectile_node", "collision_object_to_ignore_for_hits")]
+[node name="Gun2D" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=1814902854 node_paths=PackedStringArray("projectile_node", "collision_object_to_ignore_for_hits")]
 position = Vector2(0, -45)
 script = ExtResource("11_3cd8s")
 projectile_node = NodePath("../../Bullet2D prefab - Starship Laser")
 collision_object_to_ignore_for_hits = NodePath("..")
 metadata/_custom_type_script = "uid://dvptk1jbvxb5i"
 
-[node name="StellarPositionTracker" type="Node" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=1280718680]
+[node name="StellarPositionTracker" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=1280718680]
 script = ExtResource("12_5y5en")
 metadata/_custom_type_script = "uid://pvt88xa50146"
 
-[node name="PlayerShipInput" type="Node2D" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=885119686 node_paths=PackedStringArray("spaceship_controller")]
+[node name="PlayerShipInput" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=885119686 node_paths=PackedStringArray("spaceship_controller")]
 script = ExtResource("13_ou14b")
 spaceship_controller = NodePath("..")
 metadata/_custom_type_script = "uid://bvauvrtpif65y"
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=856946326]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=856946326]
 radius = 29.0
 
-[node name="StellarPositionUpdater2D" type="Node" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=297247719]
+[node name="StellarPositionUpdater2D" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=297247719]
 script = ExtResource("14_34ptj")
 metadata/_custom_type_script = "uid://dnekswxt7c1md"
 
-[node name="DiscoveryScanner2D" type="Node2D" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=1136234436]
+[node name="DiscoveryScanner2D" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=1136234436]
 script = ExtResource("15_bxjaf")
 scan_radius_pixels = 5000.0
 metadata/_custom_type_script = "uid://cqp2ml2q12bct"
 
-[node name="test - add disc_ agent" type="Node" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=1736357103]
+[node name="test - add disc_ agent" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=1736357103]
 script = ExtResource("16_0pehj")
 
-[node name="ShipInstanceProxy" type="Node" parent="CanvasLayer - Gameworld/Ship - Player" unique_id=1233527906]
+[node name="ShipInstanceProxy" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=1233527906]
 script = ExtResource("17_nlsmf")
 metadata/_custom_type_script = "uid://bkwo747cwgho4"
 
-[node name="NPC Ship" type="RigidBody2D" parent="CanvasLayer - Gameworld" unique_id=1429536951]
+[node name="NPC Ship" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=1429536951]
 position = Vector2(-323, -469)
 gravity_scale = 0.0
 script = ExtResource("9_l2t4v")
@@ -212,226 +244,350 @@ forward_thruster_force = 600.0
 backward_thruster_force = 150.0
 metadata/_custom_type_script = "uid://cchvsnfh6tt62"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/NPC Ship" unique_id=1945259469]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" unique_id=1945259469]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_go2ds")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/NPC Ship" unique_id=243805561]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" unique_id=243805561]
 position = Vector2(0, -3)
 texture = ExtResource("10_vjuwx")
 
-[node name="Gun2D" type="Node2D" parent="CanvasLayer - Gameworld/NPC Ship" unique_id=719584081 node_paths=PackedStringArray("collision_object_to_ignore_for_hits")]
+[node name="Gun2D" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" unique_id=719584081 node_paths=PackedStringArray("collision_object_to_ignore_for_hits")]
 position = Vector2(0, -45)
 script = ExtResource("11_3cd8s")
 collision_object_to_ignore_for_hits = NodePath("..")
 metadata/_custom_type_script = "uid://dvptk1jbvxb5i"
 
-[node name="BTPlayer" type="BTPlayer" parent="CanvasLayer - Gameworld/NPC Ship" unique_id=726313528]
+[node name="BTPlayer" type="BTPlayer" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" unique_id=726313528]
 behavior_tree = SubResource("BehaviorTree_5ohbi")
 blackboard_plan = SubResource("BlackboardPlan_pel40")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="CanvasLayer - Gameworld/NPC Ship" unique_id=1963340485]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" unique_id=1963340485]
 unique_name_in_owner = true
 avoidance_enabled = true
 radius = 29.0
 debug_enabled = true
 
-[node name="StellarPositionUpdater2D" type="Node" parent="CanvasLayer - Gameworld/NPC Ship" unique_id=2040585466]
+[node name="StellarPositionUpdater2D" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" unique_id=2040585466]
 script = ExtResource("14_34ptj")
 metadata/_custom_type_script = "uid://dnekswxt7c1md"
 
-[node name="Chunks Parent" type="Node2D" parent="CanvasLayer - Gameworld" unique_id=752525633]
+[node name="Chunks Parent" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=752525633]
 
-[node name="Node2D asteroids" type="Node2D" parent="CanvasLayer - Gameworld" unique_id=1346626024]
+[node name="Node2D asteroids" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=1346626024]
 position = Vector2(-94, -256)
 rotation = 1.5707964
 
-[node name="Asteroid" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D asteroids" unique_id=1422362850 groups=["navigation"]]
+[node name="Asteroid" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=1422362850 groups=["navigation"]]
 position = Vector2(-62, -16)
 mass = 3.0
 gravity_scale = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid" unique_id=260342431 groups=["navigation"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid" unique_id=260342431 groups=["navigation"]]
 shape = SubResource("CircleShape2D_5jd2g")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid" unique_id=1553594612]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid" unique_id=1553594612]
 texture = ExtResource("19_tgk3w")
 
-[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid" unique_id=1743376153]
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid" unique_id=1743376153]
 unique_name_in_owner = true
 script = ExtResource("20_ajwjp")
 metadata/_custom_type_script = "uid://d106ew175y1va"
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid" unique_id=1305047123 groups=["navigation"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid" unique_id=1305047123 groups=["navigation"]]
 radius = 8.0
 avoidance_layers = 4294967295
 
-[node name="Asteroid2" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D asteroids" unique_id=1439722960]
+[node name="Asteroid2" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=1439722960]
 position = Vector2(18, -18)
 mass = 3.0
 gravity_scale = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid2" unique_id=97333379]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid2" unique_id=97333379]
 shape = SubResource("CircleShape2D_5jd2g")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid2" unique_id=1086920409]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid2" unique_id=1086920409]
 texture = ExtResource("19_tgk3w")
 
-[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid2" unique_id=1951125867]
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid2" unique_id=1951125867]
 script = ExtResource("20_ajwjp")
 metadata/_custom_type_script = "uid://d106ew175y1va"
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid2" unique_id=1855201432 groups=["navigation"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid2" unique_id=1855201432 groups=["navigation"]]
 radius = 8.0
 avoidance_layers = 4294967295
 
-[node name="Asteroid3" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D asteroids" unique_id=783345234]
+[node name="Asteroid3" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=783345234]
 position = Vector2(-30, 48)
 mass = 3.0
 gravity_scale = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid3" unique_id=524400313]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid3" unique_id=524400313]
 shape = SubResource("CircleShape2D_5jd2g")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid3" unique_id=1492560560]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid3" unique_id=1492560560]
 texture = ExtResource("19_tgk3w")
 
-[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid3" unique_id=463875541]
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid3" unique_id=463875541]
 script = ExtResource("20_ajwjp")
 metadata/_custom_type_script = "uid://d106ew175y1va"
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid3" unique_id=402981717 groups=["navigation"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid3" unique_id=402981717 groups=["navigation"]]
 radius = 8.0
 avoidance_layers = 4294967295
 
-[node name="Asteroid4" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D asteroids" unique_id=40445468]
+[node name="Asteroid10" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=1719745072 groups=["navigation"]]
+position = Vector2(-392, 47.000015)
+mass = 3.0
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid10" unique_id=867557680 groups=["navigation"]]
+shape = SubResource("CircleShape2D_5jd2g")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid10" unique_id=317110469]
+texture = ExtResource("19_tgk3w")
+
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid10" unique_id=1383165542]
+script = ExtResource("20_ajwjp")
+metadata/_custom_type_script = "uid://d106ew175y1va"
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid10" unique_id=1633432034 groups=["navigation"]]
+radius = 8.0
+avoidance_layers = 4294967295
+
+[node name="Asteroid11" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=613691461]
+position = Vector2(-312, 45.000015)
+mass = 3.0
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid11" unique_id=1932205608]
+shape = SubResource("CircleShape2D_5jd2g")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid11" unique_id=81244314]
+texture = ExtResource("19_tgk3w")
+
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid11" unique_id=1768910518]
+script = ExtResource("20_ajwjp")
+metadata/_custom_type_script = "uid://d106ew175y1va"
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid11" unique_id=1754004319 groups=["navigation"]]
+radius = 8.0
+avoidance_layers = 4294967295
+
+[node name="Asteroid12" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=1102106707]
+position = Vector2(-360, 111.000015)
+mass = 3.0
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid12" unique_id=581389274]
+shape = SubResource("CircleShape2D_5jd2g")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid12" unique_id=817402072]
+texture = ExtResource("19_tgk3w")
+
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid12" unique_id=1463114734]
+script = ExtResource("20_ajwjp")
+metadata/_custom_type_script = "uid://d106ew175y1va"
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid12" unique_id=1659187152 groups=["navigation"]]
+radius = 8.0
+avoidance_layers = 4294967295
+
+[node name="Asteroid13" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=1107598966 groups=["navigation"]]
+position = Vector2(-163.99998, 387)
+mass = 3.0
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid13" unique_id=1222106965 groups=["navigation"]]
+shape = SubResource("CircleShape2D_5jd2g")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid13" unique_id=1119381609]
+texture = ExtResource("19_tgk3w")
+
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid13" unique_id=1442169879]
+script = ExtResource("20_ajwjp")
+metadata/_custom_type_script = "uid://d106ew175y1va"
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid13" unique_id=283779992 groups=["navigation"]]
+radius = 8.0
+avoidance_layers = 4294967295
+
+[node name="Asteroid14" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=1148779333]
+position = Vector2(-83.999985, 385)
+mass = 3.0
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid14" unique_id=1651521518]
+shape = SubResource("CircleShape2D_5jd2g")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid14" unique_id=456969242]
+texture = ExtResource("19_tgk3w")
+
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid14" unique_id=229877590]
+script = ExtResource("20_ajwjp")
+metadata/_custom_type_script = "uid://d106ew175y1va"
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid14" unique_id=82516926 groups=["navigation"]]
+radius = 8.0
+avoidance_layers = 4294967295
+
+[node name="Asteroid15" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=2134020608]
+position = Vector2(-131.99998, 451)
+mass = 3.0
+gravity_scale = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid15" unique_id=2103859162]
+shape = SubResource("CircleShape2D_5jd2g")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid15" unique_id=192478891]
+texture = ExtResource("19_tgk3w")
+
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid15" unique_id=2117236175]
+script = ExtResource("20_ajwjp")
+metadata/_custom_type_script = "uid://d106ew175y1va"
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid15" unique_id=374652339 groups=["navigation"]]
+radius = 8.0
+avoidance_layers = 4294967295
+
+[node name="Asteroid4" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=40445468]
 position = Vector2(48, -166)
 mass = 3.0
 gravity_scale = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid4" unique_id=1791101515]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid4" unique_id=1791101515]
 shape = SubResource("CircleShape2D_5jd2g")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid4" unique_id=36225287]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid4" unique_id=36225287]
 texture = ExtResource("19_tgk3w")
 
-[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid4" unique_id=309553525]
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid4" unique_id=309553525]
 script = ExtResource("20_ajwjp")
 metadata/_custom_type_script = "uid://d106ew175y1va"
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid4" unique_id=2105297971 groups=["navigation"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid4" unique_id=2105297971 groups=["navigation"]]
 radius = 8.0
 avoidance_layers = 4294967295
 
-[node name="Asteroid5" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D asteroids" unique_id=4349057]
+[node name="Asteroid5" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=4349057]
 position = Vector2(128, -168)
 mass = 3.0
 gravity_scale = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid5" unique_id=1516095940]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid5" unique_id=1516095940]
 shape = SubResource("CircleShape2D_5jd2g")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid5" unique_id=875196324]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid5" unique_id=875196324]
 texture = ExtResource("19_tgk3w")
 
-[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid5" unique_id=417844788]
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid5" unique_id=417844788]
 script = ExtResource("20_ajwjp")
 metadata/_custom_type_script = "uid://d106ew175y1va"
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid5" unique_id=1903346862 groups=["navigation"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid5" unique_id=1903346862 groups=["navigation"]]
 radius = 8.0
 avoidance_layers = 4294967295
 
-[node name="Asteroid6" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D asteroids" unique_id=404336400]
+[node name="Asteroid6" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=404336400]
 position = Vector2(80, -102)
 mass = 3.0
 gravity_scale = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid6" unique_id=1490870802]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid6" unique_id=1490870802]
 shape = SubResource("CircleShape2D_5jd2g")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid6" unique_id=1670374480]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid6" unique_id=1670374480]
 texture = ExtResource("19_tgk3w")
 
-[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid6" unique_id=855983877]
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid6" unique_id=855983877]
 script = ExtResource("20_ajwjp")
 metadata/_custom_type_script = "uid://d106ew175y1va"
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid6" unique_id=610449289 groups=["navigation"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid6" unique_id=610449289 groups=["navigation"]]
 radius = 8.0
 avoidance_layers = 4294967295
 
-[node name="Asteroid7" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D asteroids" unique_id=1535154606]
+[node name="Asteroid7" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=1535154606]
 position = Vector2(-70, -220)
 mass = 3.0
 gravity_scale = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid7" unique_id=1814085380]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid7" unique_id=1814085380]
 shape = SubResource("CircleShape2D_5jd2g")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid7" unique_id=332635909]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid7" unique_id=332635909]
 texture = ExtResource("19_tgk3w")
 
-[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid7" unique_id=1488851835]
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid7" unique_id=1488851835]
 script = ExtResource("20_ajwjp")
 metadata/_custom_type_script = "uid://d106ew175y1va"
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid7" unique_id=510944893 groups=["navigation"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid7" unique_id=510944893 groups=["navigation"]]
 radius = 8.0
 avoidance_layers = 4294967295
 
-[node name="Asteroid8" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D asteroids" unique_id=880141178]
+[node name="Asteroid8" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=880141178]
 position = Vector2(10, -222)
 mass = 3.0
 gravity_scale = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid8" unique_id=854300566]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid8" unique_id=854300566]
 shape = SubResource("CircleShape2D_5jd2g")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid8" unique_id=686671324]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid8" unique_id=686671324]
 texture = ExtResource("19_tgk3w")
 
-[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid8" unique_id=1568377826]
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid8" unique_id=1568377826]
 script = ExtResource("20_ajwjp")
 metadata/_custom_type_script = "uid://d106ew175y1va"
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid8" unique_id=250224145 groups=["navigation"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid8" unique_id=250224145 groups=["navigation"]]
 radius = 8.0
 avoidance_layers = 4294967295
 
-[node name="Asteroid9" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D asteroids" unique_id=1408299858]
+[node name="Asteroid9" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids" unique_id=1408299858]
 position = Vector2(-38, -156)
 mass = 3.0
 gravity_scale = 0.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid9" unique_id=2007684941]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid9" unique_id=2007684941]
 shape = SubResource("CircleShape2D_5jd2g")
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid9" unique_id=1971686645]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid9" unique_id=1971686645]
 texture = ExtResource("19_tgk3w")
 
-[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid9" unique_id=575969230]
+[node name="Health" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid9" unique_id=575969230]
 script = ExtResource("20_ajwjp")
 metadata/_custom_type_script = "uid://d106ew175y1va"
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D asteroids/Asteroid9" unique_id=576662952 groups=["navigation"]]
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid9" unique_id=576662952 groups=["navigation"]]
 radius = 8.0
 avoidance_layers = 4294967295
 
-[node name="Node2D - npc waypoints" type="Node2D" parent="CanvasLayer - Gameworld" unique_id=1238785616]
+[node name="Node2D - npc waypoints" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=1238785616]
 position = Vector2(-2699, -2530)
 
-[node name="wp1" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - npc waypoints" unique_id=239176754]
+[node name="wp1" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D - npc waypoints" unique_id=239176754]
 position = Vector2(2965, 1882)
 
-[node name="wp2" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - npc waypoints" unique_id=611841019]
+[node name="wp2" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D - npc waypoints" unique_id=611841019]
 position = Vector2(2565, 2430)
 
-[node name="wp3" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - npc waypoints" unique_id=15298832]
+[node name="wp3" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D - npc waypoints" unique_id=15298832]
 position = Vector2(2156, 2132)
 
-[node name="wp4" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - npc waypoints" unique_id=214957194]
+[node name="wp4" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D - npc waypoints" unique_id=214957194]
 position = Vector2(2677, 1858)
+
+[node name="Sprite2D - planet" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=1474978863]
+position = Vector2(-465.0001, -690)
+scale = Vector2(5, 5)
+texture = ExtResource("22_de5av")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Sprite2D - planet" unique_id=201737510]
+z_index = -1
+scale = Vector2(0.99999994, 0.99999994)
+occluder = ExtResource("22_d8ray")
 
 [node name="Omega UI" type="CanvasLayer" parent="." unique_id=1645446355 node_paths=PackedStringArray("map_ui")]
 script = ExtResource("21_utaam")
@@ -489,6 +645,7 @@ texture = ExtResource("23_a28w5")
 [node name="CanvasLayer - Omega UI" type="CanvasLayer" parent="Omega UI" unique_id=2115897058]
 
 [node name="Omega UI" type="Control" parent="Omega UI/CanvasLayer - Omega UI" unique_id=1519125427]
+light_mask = 0
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -502,6 +659,7 @@ theme = ExtResource("22_s1p31")
 metadata/_edit_use_anchors_ = true
 
 [node name="MapUI" type="Control" parent="Omega UI/CanvasLayer - Omega UI/Omega UI" unique_id=1105360851 node_paths=PackedStringArray("background_root", "map_nodes_parent", "map_node_template", "selected_overlay_gui", "map_nodes_background", "map_selection_root_node")]
+light_mask = 0
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -522,13 +680,16 @@ metadata/_custom_type_script = "uid://c7yhanfund7dm"
 
 [node name="template objects" type="Node2D" parent="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" unique_id=1009981484]
 visible = false
+light_mask = 0
 
 [node name="map_node" type="Sprite2D" parent="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI/template objects" unique_id=934224252]
+light_mask = 0
 position = Vector2(926, 554)
 scale = Vector2(3, 3)
 texture = ExtResource("25_y2j7q")
 
 [node name="Vignette" type="ColorRect" parent="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" unique_id=592705060]
+light_mask = 0
 material = SubResource("ShaderMaterial_86u60")
 layout_mode = 1
 anchors_preset = 15
@@ -541,6 +702,7 @@ theme = ExtResource("22_s1p31")
 color = Color(1, 1, 1, 0)
 
 [node name="Label - MapHeader" type="Label" parent="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" unique_id=1099202648]
+light_mask = 0
 layout_mode = 0
 offset_left = 16.0
 offset_top = 16.0
@@ -553,6 +715,7 @@ label_settings = ExtResource("27_svdrj")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label - Object Info" type="Label" parent="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" unique_id=1012108420]
+light_mask = 0
 layout_mode = 1
 offset_left = 16.0
 offset_top = 288.0
@@ -570,6 +733,7 @@ metadata/_custom_type_script = "uid://b8524337d5kmn"
 metadata/_edit_use_anchors_ = true
 
 [node name="Panel - bg" type="Panel" parent="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI/Label - Object Info" unique_id=97841822]
+light_mask = 0
 z_index = -1
 layout_mode = 1
 anchors_preset = 15
@@ -583,6 +747,7 @@ theme_override_styles/panel = ExtResource("31_i7s5d")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label - Build Title" type="Label" parent="Omega UI/CanvasLayer - Omega UI/Omega UI" unique_id=120518261]
+light_mask = 0
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -599,6 +764,7 @@ text = "Omega Space Layer"
 label_settings = ExtResource("32_osndk")
 
 [node name="Label - Build Version" type="Label" parent="Omega UI/CanvasLayer - Omega UI/Omega UI" unique_id=1046479637]
+light_mask = 0
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -617,6 +783,7 @@ label_settings = ExtResource("32_osndk")
 script = ExtResource("33_p0hci")
 
 [node name="Label - Keybinds3" type="Label" parent="Omega UI/CanvasLayer - Omega UI/Omega UI" unique_id=1822991726]
+light_mask = 0
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -641,6 +808,7 @@ text = "Controls:
 label_settings = SubResource("LabelSettings_w03s2")
 
 [node name="Panel" type="Panel" parent="Omega UI/CanvasLayer - Omega UI/Omega UI/Label - Keybinds3" unique_id=2005579608]
+light_mask = 0
 z_index = -1
 layout_mode = 1
 anchors_preset = 15
@@ -654,6 +822,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Label - Current Location" type="Label" parent="Omega UI/CanvasLayer - Omega UI/Omega UI" unique_id=1814835985]
+light_mask = 0
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -701,17 +870,17 @@ metadata/_custom_type_script = "uid://df1pt71808fxv"
 
 [node name="SpaceChunkRenderer" type="Node" parent="." unique_id=1874235251 node_paths=PackedStringArray("chunk_nodes_parent", "ship_nodes_parent")]
 script = ExtResource("38_rmrsb")
-chunk_nodes_parent = NodePath("../CanvasLayer - Gameworld/Chunks Parent")
+chunk_nodes_parent = NodePath("../CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Chunks Parent")
 phyiscal_body_2d_scene = ExtResource("39_icp0a")
 spaceship_scene = ExtResource("40_75ibv")
-ship_nodes_parent = NodePath("../CanvasLayer - Gameworld/Chunks Parent")
+ship_nodes_parent = NodePath("../CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Chunks Parent")
 debug_draw_chunk_bounds = true
 metadata/_custom_type_script = "uid://xqg8f0pthhor"
 
 [node name="OriginShifter" type="Node" parent="." unique_id=1746782482 node_paths=PackedStringArray("origin_shift_individual_targets", "origin_shift_target_parents")]
 script = ExtResource("41_bo8qv")
-origin_shift_individual_targets = [NodePath("../CanvasLayer - Gameworld/Ship - Player")]
-origin_shift_target_parents = [NodePath("../CanvasLayer - Gameworld/Chunks Parent")]
+origin_shift_individual_targets = [NodePath("../CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player")]
+origin_shift_target_parents = [NodePath("../CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Chunks Parent")]
 metadata/_custom_type_script = "uid://bvjhuttqbicme"
 
 [node name="DiscoveryAgent" type="Node" parent="." unique_id=1755377438]
@@ -724,27 +893,33 @@ script = ExtResource("43_wio6l")
 [node name="Node - ship virtualization test" type="Node" parent="." unique_id=2091309838]
 script = ExtResource("44_2tffm")
 
-[connection signal="on_ship_init" from="CanvasLayer - Gameworld/Ship - Player" to="CanvasLayer - Gameworld/Ship - Player/test - add disc_ agent" method="add_discovery_agent"]
-[connection signal="on_chunk_changed" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="SpaceChunkLoader" method="update_chunks" unbinds=2]
-[connection signal="on_current_chunk_changed" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="Omega UI/CanvasLayer - Omega UI/Omega UI/Label - Current Location" method="set_location"]
-[connection signal="on_init" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="SpaceChunkRenderer" method="init"]
-[connection signal="on_init" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" method="set_origin_chunk" unbinds=2]
-[connection signal="on_init" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="Omega UI/CanvasLayer - Omega UI/Omega UI/Label - Current Location" method="set_location" unbinds=2]
-[connection signal="on_init" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="SpaceChunkLoader" method="init" unbinds=2]
-[connection signal="on_origin_shift" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="SpaceChunkRenderer" method="update_render_origin"]
-[connection signal="on_origin_shift_position_treshold_exceeded" from="CanvasLayer - Gameworld/Ship - Player/StellarPositionTracker" to="OriginShifter" method="origin_shift"]
-[connection signal="on_scanned" from="CanvasLayer - Gameworld/Ship - Player/DiscoveryScanner2D" to="CanvasLayer - Gameworld/Ship - Player/ShipInstanceProxy" method="call_func_on_module" binds= [&"DiscoveryAgent", &"discover_body"]]
-[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid" method="queue_free"]
-[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid2/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid2" method="queue_free"]
-[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid3/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid3" method="queue_free"]
-[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid4/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid4" method="queue_free"]
-[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid5/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid5" method="queue_free"]
-[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid6/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid6" method="queue_free"]
-[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid7/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid7" method="queue_free"]
-[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid8/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid8" method="queue_free"]
-[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D asteroids/Asteroid9/Health" to="CanvasLayer - Gameworld/Node2D asteroids/Asteroid9" method="queue_free"]
-[connection signal="on_activated" from="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" to="CanvasLayer - Gameworld/Camera2D/Camera2DZoom" method="set_process_input" binds= [false]]
-[connection signal="on_deactivated" from="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" to="CanvasLayer - Gameworld/Camera2D/Camera2DZoom" method="set_process_input" binds= [true]]
+[connection signal="on_ship_init" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/test - add disc_ agent" method="add_discovery_agent"]
+[connection signal="on_chunk_changed" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="SpaceChunkLoader" method="update_chunks" unbinds=2]
+[connection signal="on_current_chunk_changed" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="Omega UI/CanvasLayer - Omega UI/Omega UI/Label - Current Location" method="set_location"]
+[connection signal="on_init" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="SpaceChunkRenderer" method="init"]
+[connection signal="on_init" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" method="set_origin_chunk" unbinds=2]
+[connection signal="on_init" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="Omega UI/CanvasLayer - Omega UI/Omega UI/Label - Current Location" method="set_location" unbinds=2]
+[connection signal="on_init" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="SpaceChunkLoader" method="init" unbinds=2]
+[connection signal="on_origin_shift" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="SpaceChunkRenderer" method="update_render_origin"]
+[connection signal="on_origin_shift_position_treshold_exceeded" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="OriginShifter" method="origin_shift"]
+[connection signal="on_scanned" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/DiscoveryScanner2D" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/ShipInstanceProxy" method="call_func_on_module" binds= [&"DiscoveryAgent", &"discover_body"]]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid2/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid2" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid3/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid3" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid10/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid10" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid11/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid11" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid12/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid12" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid13/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid13" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid14/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid14" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid15/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid15" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid4/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid4" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid5/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid5" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid6/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid6" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid7/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid7" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid8/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid8" method="queue_free"]
+[connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid9/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid9" method="queue_free"]
+[connection signal="on_activated" from="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Camera2D/Camera2DZoom" method="set_process_input" binds= [false]]
+[connection signal="on_deactivated" from="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Camera2D/Camera2DZoom" method="set_process_input" binds= [true]]
 [connection signal="on_object_selected" from="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" to="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI/Label - Object Info" method="show_info"]
 [connection signal="on_unselected" from="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI" to="Omega UI/CanvasLayer - Omega UI/Omega UI/MapUI/Label - Object Info" method="hide"]
 [connection signal="on_chunk_loaded" from="SpaceChunkLoader" to="SpaceChunkRenderer" method="draw_chunk"]

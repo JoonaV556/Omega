@@ -1,14 +1,10 @@
 [gd_scene format=3 uid="uid://cshuce513ed8u"]
 
-[ext_resource type="Texture2D" uid="uid://br1gsdax5swfr" path="res://Assets_LICENSED/Sprites/space_sprites_1.png" id="1_c86hp"]
+[ext_resource type="Texture2D" uid="uid://bu0n24sp8wal6" path="res://Resources/textures/planet_generic.tres" id="1_c86hp"]
 [ext_resource type="Script" uid="uid://d01lg12rij5oy" path="res://Code/Space/collidable_stellar_object_2d.gd" id="2_taod2"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_f43e3"]
-atlas = ExtResource("1_c86hp")
-region = Rect2(0, 0, 32, 32)
-
 [node name="CollidableStellarObject2D" type="Sprite2D" unique_id=250570756]
-texture = SubResource("AtlasTexture_f43e3")
+texture = ExtResource("1_c86hp")
 script = ExtResource("2_taod2")
 metadata/_custom_type_script = "uid://d01lg12rij5oy"
 

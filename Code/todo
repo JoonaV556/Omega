@@ -1769,11 +1769,14 @@ Empire - send npc ships on scouting missions
 
 
 Implement 2d lighting overhaul
-    Add star object which casts light on nearby ships and planets
-        Add star 
+    ✔ test setup star lighting @done(26-12-19 03:34)
 
-        Make ships receive light from stars
+    Add star object to start chunk, which casts light and shadows on nearby ships and planets
+        Custom sprite
 
+        Collidable StellarObject scene
+
+    Integrate stars to chunk generation
     
 
 
