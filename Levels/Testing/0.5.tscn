@@ -20,7 +20,6 @@
 [ext_resource type="Script" uid="uid://ev6ok1ppu5jg" path="res://Code/Space/limboai_tasks/task_fly_to.gd" id="18_lsdog"]
 [ext_resource type="Texture2D" uid="uid://lrls8fplpl5w" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_2.png" id="19_tgk3w"]
 [ext_resource type="Script" uid="uid://d106ew175y1va" path="res://Code/Other/health.gd" id="20_ajwjp"]
-[ext_resource type="Texture2D" uid="uid://brfdulfpk6dfr" path="res://Assets_LICENSED/Sprites/radial_gradient_32x32.png" id="21_3noi0"]
 [ext_resource type="Script" uid="uid://dkiiopqap8m14" path="res://Code/Space/omega_ui.gd" id="21_utaam"]
 [ext_resource type="OccluderPolygon2D" uid="uid://ckbo3wfslqhhf" path="res://Resources/textures/occluder_polygons/occluder_polygon_circle.tres" id="22_d8ray"]
 [ext_resource type="Texture2D" uid="uid://bu0n24sp8wal6" path="res://Resources/textures/planet_generic.tres" id="22_de5av"]
@@ -47,15 +46,8 @@
 [ext_resource type="Script" uid="uid://c2dcn87ckklk3" path="res://Code/Space/node_discovery_agent.gd" id="42_ftduj"]
 [ext_resource type="Script" uid="uid://dprsbqewgld7c" path="res://Code/Space/testing/orbital_structure_test.gd" id="43_wio6l"]
 [ext_resource type="Script" uid="uid://b8152rmsy37j1" path="res://Code/Space/testing/ship_virtualization_test.gd" id="44_2tffm"]
-
-[sub_resource type="Gradient" id="Gradient_e7mp6"]
-offsets = PackedFloat32Array(0, 0.7127329)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_3noi0"]
-gradient = SubResource("Gradient_e7mp6")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
+[ext_resource type="Script" uid="uid://d01lg12rij5oy" path="res://Code/Space/collidable_stellar_object_2d.gd" id="47_de5av"]
+[ext_resource type="Texture2D" uid="uid://ceuhuv2mof1qm" path="res://Resources/textures/star_generic.tres" id="47_ej7uo"]
 
 [sub_resource type="Resource" id="Resource_lhnto"]
 script = ExtResource("6_kdrsn")
@@ -107,6 +99,16 @@ root_task = SubResource("BTSequence_i2a4i")
 [sub_resource type="CircleShape2D" id="CircleShape2D_5jd2g"]
 radius = 8.0
 
+[sub_resource type="Gradient" id="Gradient_ej7uo"]
+offsets = PackedFloat32Array(0, 0.237, 0.707)
+colors = PackedColorArray(1, 1, 1, 1, 0.7439887, 0.7439887, 0.7439887, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kdrsn"]
+gradient = SubResource("Gradient_ej7uo")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_86u60"]
 shader = ExtResource("26_6jf6t")
 shader_parameter/alpha = 1.0
@@ -123,22 +125,6 @@ font_color = Color(1, 1, 1, 0.5254902)
 [node name="CanvasLayer - Gameworld" type="CanvasLayer" parent="." unique_id=624978859]
 layer = -2
 follow_viewport_enabled = true
-
-[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer - Gameworld" unique_id=1037704446]
-position = Vector2(-523, -1016)
-scale = Vector2(35.68, 35.68)
-energy = 4.0
-range_layer_min = -10
-range_layer_max = 2
-shadow_enabled = true
-shadow_filter = 1
-shadow_filter_smooth = 0.6
-texture = SubResource("GradientTexture2D_3noi0")
-
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/PointLight2D" unique_id=1594960375]
-z_index = 1
-scale = Vector2(0.14, 0.14)
-texture = ExtResource("21_3noi0")
 
 [node name="Parallax2D" type="Parallax2D" parent="CanvasLayer - Gameworld" unique_id=1738177845]
 light_mask = 0
@@ -588,6 +574,30 @@ texture = ExtResource("22_de5av")
 z_index = -1
 scale = Vector2(0.99999994, 0.99999994)
 occluder = ExtResource("22_d8ray")
+
+[node name="CollidableStellarObject2D - Star" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=250570756]
+position = Vector2(-841, -1046)
+scale = Vector2(7.305, 7.305)
+texture = ExtResource("47_ej7uo")
+script = ExtResource("47_de5av")
+metadata/_custom_type_script = "uid://d01lg12rij5oy"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/CollidableStellarObject2D - Star" unique_id=1787642249]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/CollidableStellarObject2D - Star/StaticBody2D" unique_id=401556378]
+unique_name_in_owner = true
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/CollidableStellarObject2D - Star" unique_id=2142121778 groups=["navigation"]]
+unique_name_in_owner = true
+avoidance_layers = 4294967295
+
+[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/CollidableStellarObject2D - Star" unique_id=1008626608]
+scale = Vector2(10, 10)
+energy = 4.0
+range_layer_min = -3
+shadow_enabled = true
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_kdrsn")
 
 [node name="Omega UI" type="CanvasLayer" parent="." unique_id=1645446355 node_paths=PackedStringArray("map_ui")]
 script = ExtResource("21_utaam")

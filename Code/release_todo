@@ -143,7 +143,7 @@ Features pool
         Ambient space sound
         Ship thruster sounds
 
-    Realistic background starscape (Adds feeling of depth & realism)
+    ✔ Realistic background starscape (Adds feeling of depth & realism) @done(26-12-19 03:43)
 
     Lightning overhaul 
         Stars cast light on planets & spaceships
@@ -160,6 +160,13 @@ Features pool
 
         Primitive plotline 
             Protagonist decides to apply for well-paid emergency contract on scouting nearby star systems for habitable planets.
+
+0.5.1
+    3D planets
+
+    Ship lights 
+
+    Glow vfx around lights and bullets
 
 
     
