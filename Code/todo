@@ -1777,7 +1777,26 @@ Implement 2d lighting overhaul
         ✔ Collidable StellarObject scene @done(26-12-19 18:53)
 
     Integrate stars to chunk generation
-        Create new stellarobject star and test instantiation in test script
+        ✔ Create new stellarobject star and test instantiation in test script @done(26-12-19 20:03)
+            ✔ star class @done(26-12-19 19:03)
+                ✔ var halo radius (how far the outer edge of the stars halo extends from the stars centre) @done(26-12-19 19:03)
+                ✔ var luminance radius (how far the the star casts light from its centre) @done(26-12-19 19:03)
+
+            ✔ Star2d node class @done(26-12-19 20:03)
+                ✔ ext sosprite @done(26-12-19 19:42)
+
+                ✔ slows down movement while in the radius @done(26-12-19 19:42)
+
+                ✔ affect navigation @done(26-12-19 19:43)
+
+                ✔ func set luminance radius @done(26-12-19 19:50)
+
+                ✔ func set halo radius (nothing) @done(26-12-19 20:03)
+
+            ✔ test @done(26-12-19 20:03)
+
+
+                
 
         Integrate into level generation
     

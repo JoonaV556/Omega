@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cn3xqqpj47cga"]
+
+[ext_resource type="Texture2D" uid="uid://ceuhuv2mof1qm" path="res://Resources/textures/star_generic.tres" id="1_gdhjo"]
+[ext_resource type="Script" uid="uid://b5qj1vhk4rvq7" path="res://Code/Space/star2d.gd" id="2_vsax3"]
+
+[sub_resource type="Gradient" id="Gradient_ej7uo"]
+offsets = PackedFloat32Array(0, 0.237, 0.707)
+colors = PackedColorArray(1, 1, 1, 1, 0.7439887, 0.7439887, 0.7439887, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kdrsn"]
+gradient = SubResource("Gradient_ej7uo")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
+
+[node name="CollidableStellarObject2D - Star" type="Sprite2D" unique_id=516794497]
+scale = Vector2(7.305, 7.305)
+texture = ExtResource("1_gdhjo")
+script = ExtResource("2_vsax3")
+metadata/_custom_type_script = "uid://b5qj1vhk4rvq7"
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=44588944 groups=["navigation"]]
+unique_name_in_owner = true
+avoidance_layers = 4294967295
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1342526905]
+unique_name_in_owner = true
+energy = 5.0
+range_layer_min = -3
+shadow_enabled = true
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_kdrsn")
+texture_scale = 5.74
+
+[node name="Area2D" type="Area2D" parent="." unique_id=262531102]
+linear_damp_space_override = 1
+linear_damp = 15.0
+angular_damp_space_override = 1
+angular_damp = 15.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1644148956]
+unique_name_in_owner = true

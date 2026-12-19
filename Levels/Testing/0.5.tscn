@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://bu0n24sp8wal6" path="res://Resources/textures/planet_generic.tres" id="22_de5av"]
 [ext_resource type="Theme" uid="uid://bf1p3fspe0340" path="res://Resources/UI/theme_globa.tres" id="22_s1p31"]
 [ext_resource type="Texture2D" uid="uid://cmaqsrwp7qen0" path="res://Resources/UI/texture_selected_object_overlay.tres" id="23_a28w5"]
+[ext_resource type="PackedScene" uid="uid://cn3xqqpj47cga" path="res://Scenes/Space/star_2d.tscn" id="23_de5av"]
 [ext_resource type="Script" uid="uid://c7yhanfund7dm" path="res://Code/Space/map_ui.gd" id="24_xcwdo"]
 [ext_resource type="Texture2D" uid="uid://l77mirirfanb" path="res://Resources/UI/texture_stellar_object.tres" id="25_y2j7q"]
 [ext_resource type="Shader" uid="uid://hwmgemocbhlx" path="res://Code/Shaders/color_rect_vignette.gdshader" id="26_6jf6t"]
@@ -46,8 +47,6 @@
 [ext_resource type="Script" uid="uid://c2dcn87ckklk3" path="res://Code/Space/node_discovery_agent.gd" id="42_ftduj"]
 [ext_resource type="Script" uid="uid://dprsbqewgld7c" path="res://Code/Space/testing/orbital_structure_test.gd" id="43_wio6l"]
 [ext_resource type="Script" uid="uid://b8152rmsy37j1" path="res://Code/Space/testing/ship_virtualization_test.gd" id="44_2tffm"]
-[ext_resource type="Script" uid="uid://d01lg12rij5oy" path="res://Code/Space/collidable_stellar_object_2d.gd" id="47_de5av"]
-[ext_resource type="Texture2D" uid="uid://ceuhuv2mof1qm" path="res://Resources/textures/star_generic.tres" id="47_ej7uo"]
 
 [sub_resource type="Resource" id="Resource_lhnto"]
 script = ExtResource("6_kdrsn")
@@ -98,16 +97,6 @@ root_task = SubResource("BTSequence_i2a4i")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5jd2g"]
 radius = 8.0
-
-[sub_resource type="Gradient" id="Gradient_ej7uo"]
-offsets = PackedFloat32Array(0, 0.237, 0.707)
-colors = PackedColorArray(1, 1, 1, 1, 0.7439887, 0.7439887, 0.7439887, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_kdrsn"]
-gradient = SubResource("Gradient_ej7uo")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_86u60"]
 shader = ExtResource("26_6jf6t")
@@ -575,30 +564,6 @@ z_index = -1
 scale = Vector2(0.99999994, 0.99999994)
 occluder = ExtResource("22_d8ray")
 
-[node name="CollidableStellarObject2D - Star" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=250570756]
-position = Vector2(-841, -1046)
-scale = Vector2(7.305, 7.305)
-texture = ExtResource("47_ej7uo")
-script = ExtResource("47_de5av")
-metadata/_custom_type_script = "uid://d01lg12rij5oy"
-
-[node name="StaticBody2D" type="StaticBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/CollidableStellarObject2D - Star" unique_id=1787642249]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/CollidableStellarObject2D - Star/StaticBody2D" unique_id=401556378]
-unique_name_in_owner = true
-
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/CollidableStellarObject2D - Star" unique_id=2142121778 groups=["navigation"]]
-unique_name_in_owner = true
-avoidance_layers = 4294967295
-
-[node name="PointLight2D" type="PointLight2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/CollidableStellarObject2D - Star" unique_id=1008626608]
-scale = Vector2(10, 10)
-energy = 4.0
-range_layer_min = -3
-shadow_enabled = true
-shadow_filter = 1
-texture = SubResource("GradientTexture2D_kdrsn")
-
 [node name="Omega UI" type="CanvasLayer" parent="." unique_id=1645446355 node_paths=PackedStringArray("map_ui")]
 script = ExtResource("21_utaam")
 map_ui = NodePath("CanvasLayer - Omega UI/Omega UI/MapUI")
@@ -900,8 +865,10 @@ metadata/_custom_type_script = "uid://c2dcn87ckklk3"
 [node name="Node" type="Node" parent="." unique_id=229344559]
 script = ExtResource("43_wio6l")
 
-[node name="Node - ship virtualization test" type="Node" parent="." unique_id=2091309838]
+[node name="Node - ship virtualization test" type="Node" parent="." unique_id=2091309838 node_paths=PackedStringArray("star_parent")]
 script = ExtResource("44_2tffm")
+star_scn = ExtResource("23_de5av")
+star_parent = NodePath("../CanvasLayer - Gameworld/Node2D - Ambient light modulate root")
 
 [connection signal="on_ship_init" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/test - add disc_ agent" method="add_discovery_agent"]
 [connection signal="on_chunk_changed" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="SpaceChunkLoader" method="update_chunks" unbinds=2]
