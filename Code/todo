@@ -1799,6 +1799,11 @@ Implement 2d lighting overhaul
                 
 
         Integrate into level generation
+
+            ✔ Make some bodies stars @done(26-12-20 22:09)
+                ✔ test @done(26-12-20 22:09)
+
+            Draw stars as stars
     
 
 

@@ -42,6 +42,17 @@ class generator_params:
 
 	var secondary_body_max_children: int = 3
 
+	# Body type weights
+	var primary_body_type_weights: Array[float] = [
+		0.05, # Physical body (planet etc.) 
+		0.95 # Star
+		]
+
+	var non_primary_body_type_weights: Array[float] = [
+		0.80, # Physical body (planet etc.) 
+		0.20 # Star
+		]
+
 	## Odds for a body to orbit around a secondary body. Higher values introduce more complex orbits.
 	var body_orbit_around_secondary_body_odds: float = 0.4
 
@@ -67,7 +78,6 @@ func _ready() -> void:
 		push_error("SpaceChunkGenerator: duplicate generator singleton detected")
 
 	instance = self
-
 
 
 ## NOTE: may remove bodies in the orbital hierarchy if they dont fit inside the chunk bounds
@@ -558,6 +568,35 @@ func _consume_cells_for_radius(
 			occupied_cells[cell] = true
 
 
+## Returns random orbital body type based on passed weights. Weights are ordered as PhysicalBody, then Star. Invalid weights return null.
+func get_random_body(
+		weights: Array[float],
+		rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	) -> OrbitalBody:
+
+	if weights.size() != 2:
+		push_error("get_random_body expects weights for PhysicalBody and Star")
+		return null
+
+	for weight in weights:
+		if !is_finite(weight) or weight < 0.0:
+			push_error("get_random_body weights must be finite and non-negative")
+			return null
+
+	var total_weight := weights[0] + weights[1]
+	if !is_finite(total_weight) or total_weight <= 0.0:
+		push_error("get_random_body requires a positive total weight")
+		return null
+
+	var selected_weight := rng.randf() * total_weight
+	var body_name := _generate_random_name(rng)
+
+	if selected_weight < weights[0]:
+		return PhysicalBody.new(body_name)
+
+	return Star.new(body_name)
+
+
 func get_random_point_in_inner_square(square_dimensions: Vector2, rng: RandomNumberGenerator, inner_square_scale_ratio: float = 0.7) -> Vector2:
 	var scale_ratio := clampf(inner_square_scale_ratio, 0.0, 1.0)
 	var inner_dimensions := square_dimensions * scale_ratio
@@ -621,19 +660,15 @@ func generate_bodies(
 			_generate_random_name(rng)
 		)
 	else:
-		root = PhysicalBody.new(
-			_generate_random_name(rng)
-		)
+		root = get_random_body(params.primary_body_type_weights, rng)
+
 	root.body_idx = 0
 	bodies.append(root)
 
 	# Generate rest of the bodies
 	for body_idx: int in range(1, num_bodies_to_generate):
 		# Create body
-		## TODO - randomize body type here in future to introduce new types (stars, planets, gas giants etc.)
-		var body := PhysicalBody.new(
-			_generate_random_name(rng)
-		)
+		var body := get_random_body(params.non_primary_body_type_weights, rng)
 
 		body.body_idx = body_idx # Assign indexes to bodies based on order they are generated
 
