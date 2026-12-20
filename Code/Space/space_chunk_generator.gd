@@ -322,6 +322,11 @@ func _generate_body_size(
 	body = body as PhysicalBody
 	body.size_radius = rng.randf_range(radius_min, radius_max)
 
+	# Assign luminance (light) radius to stars. For now, simple half chunk radius is fine so most other bodies in system are lit up well.
+	if  body is Star:
+		var s := body as Star
+		s.luminance_radius = params.chunk_size_pixels.x / 2.0
+
 	return body
 
 

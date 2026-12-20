@@ -145,10 +145,10 @@ Features pool
 
     ✔ Realistic background starscape (Adds feeling of depth & realism) @done(26-12-19 03:43)
 
-    Lightning overhaul 
-        Stars cast light on planets & spaceships
+    ✔ Lightning overhaul @done(26-12-20 23:05)
+        ✔ Stars cast light on planets & spaceships @done(26-12-20 23:05)
 
-        Spaceships in planets shadow are less visible
+        ✔ Spaceships in planets shadow are less visible @done(26-12-20 23:05)
     
     Story  / Missions 1st pass
         Space stations & Docking 
@@ -162,6 +162,8 @@ Features pool
             Protagonist decides to apply for well-paid emergency contract on scouting nearby star systems for habitable planets.
 
 0.5.1
+    Better camera controls (Look far, etc.)
+
     3D planets
 
     Ship lights 

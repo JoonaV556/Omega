@@ -561,7 +561,6 @@ texture = ExtResource("22_de5av")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Sprite2D - planet" unique_id=201737510]
 z_index = -1
-scale = Vector2(0.99999994, 0.99999994)
 occluder = ExtResource("22_d8ray")
 
 [node name="Omega UI" type="CanvasLayer" parent="." unique_id=1645446355 node_paths=PackedStringArray("map_ui")]
@@ -847,6 +846,7 @@ metadata/_custom_type_script = "uid://df1pt71808fxv"
 script = ExtResource("38_rmrsb")
 chunk_nodes_parent = NodePath("../CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Chunks Parent")
 phyiscal_body_2d_scene = ExtResource("39_icp0a")
+star_2d_scene = ExtResource("23_de5av")
 spaceship_scene = ExtResource("40_75ibv")
 ship_nodes_parent = NodePath("../CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Chunks Parent")
 debug_draw_chunk_bounds = true

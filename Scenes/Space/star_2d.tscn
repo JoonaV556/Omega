@@ -13,8 +13,11 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 0)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_gdhjo"]
+cull_mode = 1
+polygon = PackedVector2Array(0, -16, 8, -14, 12, -11, 15, -6, 16, 0, 15, 6, 12, 11, 8, 14, 0, 16, -6, 15, -12, 11, -15, 6, -16, 0, -14, -8, -11, -12, -6, -15)
+
 [node name="CollidableStellarObject2D - Star" type="Sprite2D" unique_id=516794497]
-scale = Vector2(7.305, 7.305)
 texture = ExtResource("1_gdhjo")
 script = ExtResource("2_vsax3")
 metadata/_custom_type_script = "uid://b5qj1vhk4rvq7"
@@ -40,3 +43,8 @@ angular_damp = 15.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1644148956]
 unique_name_in_owner = true
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1118823528]
+unique_name_in_owner = true
+z_index = -1
+occluder = SubResource("OccluderPolygon2D_gdhjo")

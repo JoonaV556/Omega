@@ -1798,12 +1798,17 @@ Implement 2d lighting overhaul
 
                 
 
-        Integrate into level generation
+        ✔ Integrate into level generation @done(26-12-20 23:04)
 
             ✔ Make some bodies stars @done(26-12-20 22:09)
                 ✔ test @done(26-12-20 22:09)
 
-            Draw stars as stars
+            ✔ chunk gen @done(26-12-20 22:33)
+                ✔ assign luminance radius to stars @done(26-12-20 22:33)
+
+            ✔ Draw stars as stars @done(26-12-20 22:33)
+
+            ✔ integrate light occlusion to planets @done(26-12-20 23:04)
     
 
 

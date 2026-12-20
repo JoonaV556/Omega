@@ -8,7 +8,9 @@ extends ThrottledNode
 
 @export var chunk_nodes_parent: Node
 
+@export_category("2D Body Scenes")
 @export var phyiscal_body_2d_scene: PackedScene
+@export var star_2d_scene: PackedScene
 
 @export_category("Ship Loading")
 @export var spaceship_scene: PackedScene
@@ -434,8 +436,13 @@ func undraw_chunk(chunk: SpaceChunk):
 func draw_body(body: OrbitalBody) -> Node2D:
 	var drawn: Node2D
 	
-	if body is PhysicalBody:
+	# Draw as physical body (planets etc.)
+	if body is PhysicalBody and body is not Star:
 		drawn = draw_physical_body(body as PhysicalBody)
+
+	# Draw as star
+	if body is Star:
+		drawn = draw_star(body as Star)
 
 	# Assign reference to the body, so scene systems can reference it 
 	var sos := drawn as StellarObjectSprite2D
@@ -443,6 +450,18 @@ func draw_body(body: OrbitalBody) -> Node2D:
 		sos.object = body
 
 	return drawn
+
+
+func draw_star(star: Star) -> Node2D:
+	var star_n := star_2d_scene.instantiate() as Star2D
+
+	star_n. set_radius_pixels(star.size_radius)
+
+	star_n.set_luminance_radius(star.luminance_radius)
+
+	star_n.name = "Star 2D - %s" % [star.name]
+
+	return star_n
 
 
 func draw_physical_body(body: PhysicalBody) -> Node2D:

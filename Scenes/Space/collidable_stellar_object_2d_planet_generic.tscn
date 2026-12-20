@@ -3,6 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://bu0n24sp8wal6" path="res://Resources/textures/planet_generic.tres" id="1_c86hp"]
 [ext_resource type="Script" uid="uid://d01lg12rij5oy" path="res://Code/Space/collidable_stellar_object_2d.gd" id="2_taod2"]
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_c86hp"]
+cull_mode = 2
+polygon = PackedVector2Array(0, -16, 7, -15, 12, -12, 15, -7, 16, 0, 15, 6, 13, 11, 8, 15, 0, 16, -7, 15, -12, 12, -15, 7, -16, 0, -15, -7, -12, -12, -7, -15)
+
 [node name="CollidableStellarObject2D" type="Sprite2D" unique_id=250570756]
 texture = ExtResource("1_c86hp")
 script = ExtResource("2_taod2")
@@ -16,3 +20,8 @@ unique_name_in_owner = true
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=2142121778 groups=["navigation"]]
 unique_name_in_owner = true
 avoidance_layers = 4294967295
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1457610809]
+unique_name_in_owner = true
+z_index = -1
+occluder = SubResource("OccluderPolygon2D_c86hp")
