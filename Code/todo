@@ -1776,7 +1776,7 @@ Implement 2d lighting overhaul
 
         ✔ Collidable StellarObject scene @done(26-12-19 18:53)
 
-    Integrate stars to chunk generation
+    ✔ Integrate stars to chunk generation @done(26-12-21 19:05)
         ✔ Create new stellarobject star and test instantiation in test script @done(26-12-19 20:03)
             ✔ star class @done(26-12-19 19:03)
                 ✔ var halo radius (how far the outer edge of the stars halo extends from the stars centre) @done(26-12-19 19:03)
@@ -1810,5 +1810,11 @@ Implement 2d lighting overhaul
 
             ✔ integrate light occlusion to planets @done(26-12-20 23:04)
     
+
+add ambient space sound
+
+
+
+add thruster sounds
 
 

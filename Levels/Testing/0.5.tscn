@@ -47,6 +47,7 @@
 [ext_resource type="Script" uid="uid://c2dcn87ckklk3" path="res://Code/Space/node_discovery_agent.gd" id="42_ftduj"]
 [ext_resource type="Script" uid="uid://dprsbqewgld7c" path="res://Code/Space/testing/orbital_structure_test.gd" id="43_wio6l"]
 [ext_resource type="Script" uid="uid://b8152rmsy37j1" path="res://Code/Space/testing/ship_virtualization_test.gd" id="44_2tffm"]
+[ext_resource type="AudioStream" uid="uid://bma0qqd6jqlwg" path="res://Assets_LICENSED/Audio/cold_space_soft_loop.wav" id="48_ej7uo"]
 
 [sub_resource type="Resource" id="Resource_lhnto"]
 script = ExtResource("6_kdrsn")
@@ -869,6 +870,10 @@ script = ExtResource("43_wio6l")
 script = ExtResource("44_2tffm")
 star_scn = ExtResource("23_de5av")
 star_parent = NodePath("../CanvasLayer - Gameworld/Node2D - Ambient light modulate root")
+
+[node name="AudioStreamPlayer - Space Ambience" type="AudioStreamPlayer" parent="." unique_id=1193209427]
+stream = ExtResource("48_ej7uo")
+autoplay = true
 
 [connection signal="on_ship_init" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/test - add disc_ agent" method="add_discovery_agent"]
 [connection signal="on_chunk_changed" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="SpaceChunkLoader" method="update_chunks" unbinds=2]
