@@ -1811,10 +1811,20 @@ Implement 2d lighting overhaul
             ✔ integrate light occlusion to planets @done(26-12-20 23:04)
     
 
-add ambient space sound
-
-
+✔ add ambient space sound @done(26-12-21 19:11)
 
 add thruster sounds
+    ✔ find good one @done(26-12-22 19:25)
 
+    ✔ modify @done(26-12-22 19:25)
+
+    ✔ split start into loop @done(26-12-22 23:25)
+
+    ✔ redo loop @done(26-12-22 23:25)
+
+    ✔ merge start into loop @done(26-12-24 00:56)
+
+    import 
+
+    implement
 
