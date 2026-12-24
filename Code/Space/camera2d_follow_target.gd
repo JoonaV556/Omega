@@ -12,3 +12,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_cam.global_position = target.global_position
+
+
+func _on_ship__player_on_thrust_input_ended() -> void:
+	pass # Replace with function body.

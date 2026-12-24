@@ -4,6 +4,10 @@ extends RigidBody2D
 
 signal on_ship_init(ship: SpaceShip)
 
+signal on_thrust_input_started
+
+signal on_thrust_input_ended
+
 
 enum SteeringMode {
 	STEER_TOWARDS_POSITION,
@@ -49,6 +53,8 @@ var _total_thruster_effort: float
 
 var _is_probably_editor_placed: bool = false
 
+var _thrust_input_last_frame: bool = false
+
 
 func _ready() -> void:
 	input_steer_direction = global_position + Vector2.UP.rotated(global_rotation)
@@ -79,7 +85,7 @@ func _ready() -> void:
 		ship.position_tracker.set_position(space_coords[0], space_coords[1])
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(delta: float) -> void:	
 	if !ship:
 		ship = SpaceshipManager.get_ship(ship_id)
 
@@ -134,6 +140,22 @@ func _physics_process(delta: float) -> void:
 		_total_thruster_effort += total_brake_force.length()
 
 	apply_central_force(total_thruster_force)
+
+	_update_thrust_input_flags()
+
+
+func _update_thrust_input_flags() -> void:
+	var _thrust_input_this_frame := (input_strafe != 0.0) or (input_thrust != 0.0)
+
+	if _thrust_input_this_frame:
+		if not _thrust_input_last_frame:
+			on_thrust_input_started.emit()
+
+		_thrust_input_last_frame = true
+	else:
+		if _thrust_input_last_frame:
+			on_thrust_input_ended.emit()
+		_thrust_input_last_frame = false
 
 
 func apply_input(

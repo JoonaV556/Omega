@@ -1824,7 +1824,15 @@ add thruster sounds
 
     ✔ merge start into loop @done(26-12-24 00:56)
 
-    import 
+    ✔ import @done(26-12-25 00:37)
 
-    implement
+    ✔ sctr @done(26-12-25 00:47)
+        ✔ add signal on thrust input started @done(26-12-25 00:47)
+
+        ✔ add signal on thrust input ended @done(26-12-25 00:47)
+
+    ✔ add thruster_sfx_controller @done(26-12-25 01:11)
+
+    add truster sounds to all loaded ships
+
 
