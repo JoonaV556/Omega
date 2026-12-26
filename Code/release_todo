@@ -138,9 +138,9 @@ Features pool
         ✔ Empire command system @done(26-12-18 19:35)
             ✔ Dispatches scouting expeditions @done(26-12-18 19:35)
 
-0.5 - Gameplay basics release - cool music, ambience, quests, docking
+0.5 - Combat mechanics release
     Immersive soundscape
-        Ambient space sound
+        ✔ Ambient space sound @done(26-12-26 19:22)
         Ship thruster sounds
 
     ✔ Realistic background starscape (Adds feeling of depth & realism) @done(26-12-19 03:43)
@@ -150,16 +150,16 @@ Features pool
 
         ✔ Spaceships in planets shadow are less visible @done(26-12-20 23:05)
     
-    Story  / Missions 1st pass
-        Space stations & Docking 
-        
-        Character-bound journal for optional lore notes
+    Look far camera
+        hold left control to ender look far mode
 
-        Contract system
-            Accept missions from space stations
+        can look further away
 
-        Primitive plotline 
-            Protagonist decides to apply for well-paid emergency contract on scouting nearby star systems for habitable planets.
+    Shoot target ships with lasers and missiles
+
+    Primitive stations
+        Refuel ship while docked
+
 
 0.5.1
     Better camera controls (Look far, etc.)

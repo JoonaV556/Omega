@@ -1813,7 +1813,7 @@ Implement 2d lighting overhaul
 
 ✔ add ambient space sound @done(26-12-21 19:11)
 
-add thruster sounds
+✔ add thruster sounds @done(26-12-26 20:36)
     ✔ find good one @done(26-12-22 19:25)
 
     ✔ modify @done(26-12-22 19:25)
@@ -1833,6 +1833,17 @@ add thruster sounds
 
     ✔ add thruster_sfx_controller @done(26-12-25 01:11)
 
-    add truster sounds to all loaded ships
+    ✔ add truster sounds to all loaded ships @done(26-12-26 20:35)
 
 
+Look far camera
+        hold left control to ender look far mode
+
+        can look further away
+
+Ship info hud 
+    fuel
+
+Shoot target ships with lasers and missiles
+
+Primitive stations

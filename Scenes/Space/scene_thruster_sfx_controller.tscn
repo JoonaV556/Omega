@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cfitntjjixc2b"]
+
+[ext_resource type="Script" uid="uid://bwwctmbmmrsvc" path="res://Code/Space/thruster_sfx_controller.gd" id="1_nk14u"]
+[ext_resource type="AudioStream" uid="uid://depabwacle8qw" path="res://Assets_LICENSED/Audio/sfx/ship_thruster_start.wav" id="2_vug2j"]
+[ext_resource type="AudioStream" uid="uid://d1dknsgn5apan" path="res://Assets_LICENSED/Audio/sfx/ship_thruster_loop.wav" id="3_biwyh"]
+
+[node name="ThrusterSfxController" type="Node2D" unique_id=2010042503]
+script = ExtResource("1_nk14u")
+metadata/_custom_type_script = "uid://bwwctmbmmrsvc"
+
+[node name="AudioStreamPlayer2D - start" type="AudioStreamPlayer2D" parent="." unique_id=954380390]
+unique_name_in_owner = true
+stream = ExtResource("2_vug2j")
+
+[node name="AudioStreamPlayer2D - loop" type="AudioStreamPlayer2D" parent="." unique_id=1995836334]
+unique_name_in_owner = true
+stream = ExtResource("3_biwyh")

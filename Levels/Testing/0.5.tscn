@@ -17,12 +17,10 @@
 [ext_resource type="Script" uid="uid://cqp2ml2q12bct" path="res://Code/Space/discovery_scanner_2d.gd" id="15_bxjaf"]
 [ext_resource type="Script" uid="uid://cv0pw5pd1d3an" path="res://Code/Space/testing/player_discovery_test.gd" id="16_0pehj"]
 [ext_resource type="Script" uid="uid://bkwo747cwgho4" path="res://Code/Space/ship_instance_proxy.gd" id="17_nlsmf"]
-[ext_resource type="Script" uid="uid://bwwctmbmmrsvc" path="res://Code/Space/thruster_sfx_controller.gd" id="18_kdrsn"]
+[ext_resource type="PackedScene" uid="uid://cfitntjjixc2b" path="res://Scenes/Space/scene_thruster_sfx_controller.tscn" id="18_kdrsn"]
 [ext_resource type="Script" uid="uid://ev6ok1ppu5jg" path="res://Code/Space/limboai_tasks/task_fly_to.gd" id="18_lsdog"]
-[ext_resource type="AudioStream" uid="uid://depabwacle8qw" path="res://Assets_LICENSED/Audio/sfx/ship_thruster_start.wav" id="19_b4vr7"]
 [ext_resource type="Texture2D" uid="uid://lrls8fplpl5w" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_2.png" id="19_tgk3w"]
 [ext_resource type="Script" uid="uid://d106ew175y1va" path="res://Code/Other/health.gd" id="20_ajwjp"]
-[ext_resource type="AudioStream" uid="uid://d1dknsgn5apan" path="res://Assets_LICENSED/Audio/sfx/ship_thruster_loop.wav" id="20_l2t4v"]
 [ext_resource type="Script" uid="uid://dkiiopqap8m14" path="res://Code/Space/omega_ui.gd" id="21_utaam"]
 [ext_resource type="OccluderPolygon2D" uid="uid://ckbo3wfslqhhf" path="res://Resources/textures/occluder_polygons/occluder_polygon_circle.tres" id="22_d8ray"]
 [ext_resource type="Texture2D" uid="uid://bu0n24sp8wal6" path="res://Resources/textures/planet_generic.tres" id="22_de5av"]
@@ -214,17 +212,7 @@ script = ExtResource("16_0pehj")
 script = ExtResource("17_nlsmf")
 metadata/_custom_type_script = "uid://bkwo747cwgho4"
 
-[node name="ThrusterSfxController" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=1793873705]
-script = ExtResource("18_kdrsn")
-metadata/_custom_type_script = "uid://bwwctmbmmrsvc"
-
-[node name="AudioStreamPlayer2D - start" type="AudioStreamPlayer2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/ThrusterSfxController" unique_id=1182991255]
-unique_name_in_owner = true
-stream = ExtResource("19_b4vr7")
-
-[node name="AudioStreamPlayer2D - loop" type="AudioStreamPlayer2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/ThrusterSfxController" unique_id=1424402963]
-unique_name_in_owner = true
-stream = ExtResource("20_l2t4v")
+[node name="ThrusterSfxController" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=2010042503 instance=ExtResource("18_kdrsn")]
 
 [node name="NPC Ship" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=1429536951]
 position = Vector2(-323, -469)
@@ -262,6 +250,8 @@ debug_enabled = true
 [node name="StellarPositionUpdater2D" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" unique_id=2040585466]
 script = ExtResource("14_34ptj")
 metadata/_custom_type_script = "uid://dnekswxt7c1md"
+
+[node name="ThrusterSfxController" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" unique_id=274566084 instance=ExtResource("18_kdrsn")]
 
 [node name="Chunks Parent" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=752525633]
 
@@ -888,6 +878,7 @@ star_parent = NodePath("../CanvasLayer - Gameworld/Node2D - Ambient light modula
 
 [node name="AudioStreamPlayer - Space Ambience" type="AudioStreamPlayer" parent="." unique_id=1193209427]
 stream = ExtResource("48_ej7uo")
+volume_db = -6.0
 autoplay = true
 
 [connection signal="on_ship_init" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/test - add disc_ agent" method="add_discovery_agent"]
@@ -902,6 +893,8 @@ autoplay = true
 [connection signal="on_origin_shift" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="SpaceChunkRenderer" method="update_render_origin"]
 [connection signal="on_origin_shift_position_treshold_exceeded" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="OriginShifter" method="origin_shift"]
 [connection signal="on_scanned" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/DiscoveryScanner2D" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/ShipInstanceProxy" method="call_func_on_module" binds= [&"DiscoveryAgent", &"discover_body"]]
+[connection signal="on_thrust_input_ended" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship/ThrusterSfxController" method="stop_thruster_sfx"]
+[connection signal="on_thrust_input_started" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship/ThrusterSfxController" method="start_thruster_sfx"]
 [connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid" method="queue_free"]
 [connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid2/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid2" method="queue_free"]
 [connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid3/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid3" method="queue_free"]
