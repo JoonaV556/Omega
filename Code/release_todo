@@ -139,9 +139,9 @@ Features pool
             ✔ Dispatches scouting expeditions @done(26-12-18 19:35)
 
 0.5 - Combat mechanics release
-    Immersive soundscape
+    ✔ Immersive soundscape @done(26-12-26 21:10)
         ✔ Ambient space sound @done(26-12-26 19:22)
-        Ship thruster sounds
+        ✔ Ship thruster sounds @done(26-12-26 21:10)
 
     ✔ Realistic background starscape (Adds feeling of depth & realism) @done(26-12-19 03:43)
 
@@ -150,10 +150,10 @@ Features pool
 
         ✔ Spaceships in planets shadow are less visible @done(26-12-20 23:05)
     
-    Look far camera
-        hold left control to ender look far mode
+    ✔ Look far camera @done(26-12-26 21:04)
+        ✔ hold left control to ender look far mode @done(26-12-26 21:04)
 
-        can look further away
+        ✔ can look further away @done(26-12-26 21:04)
 
     Shoot target ships with lasers and missiles
 
@@ -162,6 +162,9 @@ Features pool
 
     Keybind UI
         Look far binding
+
+    Audio improvements
+        2D sfx volume depends on camera zoom
 
 
 0.5.1

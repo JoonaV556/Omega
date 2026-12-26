@@ -1836,10 +1836,18 @@ Implement 2d lighting overhaul
     ✔ add truster sounds to all loaded ships @done(26-12-26 20:35)
 
 
-Look far camera
-        hold left control to ender look far mode
+✔ Look far camera @done(26-12-26 21:10)
+        ✔ hold left control to ender look far mode @done(26-12-26 21:10)
 
-        can look further away
+        ✔ can look further away @done(26-12-26 21:10)
+
+✔ 2D sfx volume depends on camera zoom @done(26-12-26 23:27)
+    ✔ reroute audio buses @done(26-12-26 21:15)
+    ✔ bus world -> Master @done(26-12-26 21:15)
+
+    ✔ reroute thruster sfx to bus world @done(26-12-26 21:15)
+
+    ✔ adjust bus world volume based on camera zoom, so world audio is quieter the further camera is zoomed out @done(26-12-26 23:27)
 
 Ship info hud 
     fuel

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b0wvdns5otu30"]
 
+[ext_resource type="Shader" uid="uid://bee6yrwvfacce" path="res://Code/Space/shaders/wavy.gdshader" id="1_b4vr7"]
 [ext_resource type="Texture2D" uid="uid://bkx2enlcqtxii" path="res://Assets_LICENSED/Sprites/backgrounds/background_The_hidden_fires_of_the_Flame_Nebula_dim.png" id="1_e7mp6"]
 [ext_resource type="Script" uid="uid://gpnb31v1uico" path="res://Code/Space/camera2d_look_far.gd" id="2_3noi0"]
 [ext_resource type="Script" uid="uid://bk5sryhfug4dp" path="res://Code/Other/camera2d_zoom.gd" id="3_d8ray"]
+[ext_resource type="Script" uid="uid://civ3628ghnhlr" path="res://Code/Other/camera2d_world_audio_volume.gd" id="4_ad1xt"]
 [ext_resource type="Script" uid="uid://svhubkh86bxl" path="res://Code/Space/bullet2d.gd" id="4_de5av"]
 [ext_resource type="Script" uid="uid://cpavo3ekcpqo3" path="res://Code/Space/impact_effect.gd" id="5_ej7uo"]
 [ext_resource type="Script" uid="uid://dyg4xmu08exn" path="res://Code/Space/impact_effect_deal_damage.gd" id="6_kdrsn"]
@@ -49,6 +51,18 @@
 [ext_resource type="Script" uid="uid://dprsbqewgld7c" path="res://Code/Space/testing/orbital_structure_test.gd" id="43_wio6l"]
 [ext_resource type="Script" uid="uid://b8152rmsy37j1" path="res://Code/Space/testing/ship_virtualization_test.gd" id="44_2tffm"]
 [ext_resource type="AudioStream" uid="uid://bma0qqd6jqlwg" path="res://Assets_LICENSED/Audio/cold_space_soft_loop.wav" id="48_ej7uo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ad1xt"]
+shader = ExtResource("1_b4vr7")
+shader_parameter/use_source_texture = false
+shader_parameter/amplitude = Vector2(0.1, 0.1)
+shader_parameter/amplitude_scale_multiplier = 0.00999999977648
+shader_parameter/frequency = Vector2(10, 12)
+shader_parameter/speed = Vector2(0.5, 0.5)
+shader_parameter/phase_coupling = Vector2(1, 1)
+shader_parameter/secondary_wave_mix = 0.35
+shader_parameter/wrap_edges = true
+shader_parameter/tint = Color(1, 1, 1, 1)
 
 [sub_resource type="Resource" id="Resource_lhnto"]
 script = ExtResource("6_kdrsn")
@@ -126,6 +140,7 @@ repeat_times = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Parallax2D" unique_id=1440431655]
 light_mask = 0
+material = SubResource("ShaderMaterial_ad1xt")
 texture = ExtResource("1_e7mp6")
 centered = false
 
@@ -137,7 +152,7 @@ modulate = Color(0.2231029, 0.2231029, 0.22310284, 1)
 [node name="Look Far" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Camera2D" unique_id=377611598 node_paths=PackedStringArray("target")]
 script = ExtResource("2_3noi0")
 target = NodePath("../../Ship - Player")
-far_camera_radius = 3000.0
+far_camera_radius = 5000.0
 metadata/_custom_type_script = "uid://bdxr1200utaxm"
 
 [node name="Camera2DZoom" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Camera2D" unique_id=1483938491 node_paths=PackedStringArray("camera")]
@@ -150,6 +165,11 @@ metadata/_custom_type_script = "uid://bk5sryhfug4dp"
 
 [node name="AudioListener2D" type="AudioListener2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Camera2D" unique_id=1559561787]
 current = true
+
+[node name="Camera2DWorldAudioVolume" type="Node" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Camera2D" unique_id=775996204 node_paths=PackedStringArray("camera")]
+script = ExtResource("4_ad1xt")
+camera = NodePath("..")
+metadata/_custom_type_script = "uid://civ3628ghnhlr"
 
 [node name="Bullet2D prefab - Starship Laser" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=656035721]
 visible = false

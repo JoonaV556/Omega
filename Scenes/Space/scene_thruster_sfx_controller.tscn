@@ -11,7 +11,9 @@ metadata/_custom_type_script = "uid://bwwctmbmmrsvc"
 [node name="AudioStreamPlayer2D - start" type="AudioStreamPlayer2D" parent="." unique_id=954380390]
 unique_name_in_owner = true
 stream = ExtResource("2_vug2j")
+bus = &"World"
 
 [node name="AudioStreamPlayer2D - loop" type="AudioStreamPlayer2D" parent="." unique_id=1995836334]
 unique_name_in_owner = true
 stream = ExtResource("3_biwyh")
+bus = &"World"
