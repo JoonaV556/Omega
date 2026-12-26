@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bthemp3ifyxsj"]
 
 [ext_resource type="Texture2D" uid="uid://c5ppqtii77ih6" path="res://Assets_LICENSED/Sprites/modern_interiors/4_User_Interface_Elements/UI_16x16.png" id="1_rw14f"]
-[ext_resource type="Script" uid="uid://bdxr1200utaxm" path="res://Code/Space/camera2d_follow_target.gd" id="2_83a0a"]
+[ext_resource type="Script" path="res://Code/Space/camera2d_look_far.gd" id="2_83a0a"]
 [ext_resource type="Script" uid="uid://bk5sryhfug4dp" path="res://Code/Other/camera2d_zoom.gd" id="3_pk6eb"]
 [ext_resource type="Script" uid="uid://cchvsnfh6tt62" path="res://Code/Space/spaceship_controller.gd" id="4_nwgxt"]
 [ext_resource type="Texture2D" uid="uid://iu4dco8fmhb7" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/Modern_Exteriors_Complete_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Up_1.png" id="5_f43e3"]

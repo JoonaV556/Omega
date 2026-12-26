@@ -160,6 +160,9 @@ Features pool
     Primitive stations
         Refuel ship while docked
 
+    Keybind UI
+        Look far binding
+
 
 0.5.1
     Better camera controls (Look far, etc.)

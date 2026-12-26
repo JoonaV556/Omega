@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://co2f6vjgkfdmc"]
 
 [ext_resource type="PackedScene" uid="uid://cj66jlxx6psbf" path="res://Scenes/UI/omega_ui.tscn" id="1_npdgk"]
-[ext_resource type="Script" uid="uid://bdxr1200utaxm" path="res://Code/Space/camera2d_follow_target.gd" id="2_5jd2g"]
+[ext_resource type="Script" path="res://Code/Space/camera2d_look_far.gd" id="2_5jd2g"]
 [ext_resource type="Texture2D" uid="uid://c5ppqtii77ih6" path="res://Assets_LICENSED/Sprites/modern_interiors/4_User_Interface_Elements/UI_16x16.png" id="2_i6rb2"]
 [ext_resource type="Script" uid="uid://cchvsnfh6tt62" path="res://Code/Space/spaceship_controller.gd" id="2_pb00k"]
 [ext_resource type="Texture2D" uid="uid://lrls8fplpl5w" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_2.png" id="3_1wip0"]
