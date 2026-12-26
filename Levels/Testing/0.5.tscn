@@ -46,6 +46,7 @@
 [ext_resource type="Script" uid="uid://xqg8f0pthhor" path="res://Code/Space/space_chunk_renderer.gd" id="38_rmrsb"]
 [ext_resource type="PackedScene" uid="uid://cshuce513ed8u" path="res://Scenes/Space/collidable_stellar_object_2d_planet_generic.tscn" id="39_icp0a"]
 [ext_resource type="PackedScene" uid="uid://bwpqetyfarmi8" path="res://Scenes/Space/scene_spaceship.tscn" id="40_75ibv"]
+[ext_resource type="Script" uid="uid://dxmn0pte0ai43" path="res://Code/Space/fuel_label.gd" id="40_l2t4v"]
 [ext_resource type="Script" uid="uid://bvjhuttqbicme" path="res://Code/Space/origin_shifter.gd" id="41_bo8qv"]
 [ext_resource type="Script" uid="uid://c2dcn87ckklk3" path="res://Code/Space/node_discovery_agent.gd" id="42_ftduj"]
 [ext_resource type="Script" uid="uid://dprsbqewgld7c" path="res://Code/Space/testing/orbital_structure_test.gd" id="43_wio6l"]
@@ -844,6 +845,27 @@ In system Grebala 443
 Coordinates: (1000, 1000)"
 script = ExtResource("34_vjaf7")
 metadata/_custom_type_script = "uid://bk15b854bjoo5"
+
+[node name="VBoxContainer - Ship Info" type="VBoxContainer" parent="Omega UI/CanvasLayer - Omega UI/Omega UI" unique_id=280603847]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -29.0
+offset_top = -85.0
+offset_right = 29.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label - Fuel" type="Label" parent="Omega UI/CanvasLayer - Omega UI/Omega UI/VBoxContainer - Ship Info" unique_id=768711851 node_paths=PackedStringArray("ship_ctr")]
+layout_mode = 2
+text = "Fuel: 100%"
+script = ExtResource("40_l2t4v")
+ship_ctr = NodePath("../../../../../CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player")
+metadata/_custom_type_script = "uid://dxmn0pte0ai43"
 
 [node name="DebugCloseApp" type="Node" parent="." unique_id=595993975]
 script = ExtResource("35_4myre")

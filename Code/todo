@@ -1849,8 +1849,8 @@ Implement 2d lighting overhaul
 
     ✔ adjust bus world volume based on camera zoom, so world audio is quieter the further camera is zoomed out @done(26-12-26 23:27)
 
-Ship info hud 
-    fuel
+✔ Ship info hud @done(26-12-26 23:52)
+    ✔ fuel @done(26-12-26 23:52)
 
 Shoot target ships with lasers and missiles
 

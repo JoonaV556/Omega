@@ -24,3 +24,7 @@ func burn(amnt: float):
 func has_fuel() -> bool:
     return fuel > 0.0
 
+
+func get_fuel_percentage() -> float:
+    return snappedf((fuel / max_fuel) * 100.0, 0.1)
+

@@ -163,8 +163,8 @@ Features pool
     Keybind UI
         Look far binding
 
-    Audio improvements
-        2D sfx volume depends on camera zoom
+    ✔ Audio improvements @done(26-12-26 23:52)
+        ✔ 2D sfx volume depends on camera zoom @done(26-12-26 23:52)
 
 
 0.5.1

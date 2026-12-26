@@ -1,10 +1,10 @@
 extends Node
 
-@export var player_ctr: SpaceShipController
-
 @export var star_scn: PackedScene
 
 @export var star_parent: Node2D
+
+@export var fuel_label: ShipInfoLabel
 
 func _ready() -> void:
 	

@@ -23,7 +23,7 @@ var bt_instance: BTInstance
 
 # Fuel
 ## Fuel consumption in liters
-var fuel_consumption_per_meter: float = 0.02
+var fuel_consumption_per_meter: float = 0.1
 
 var last_pos: Array = []
 
