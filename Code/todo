@@ -1852,6 +1852,31 @@ Implement 2d lighting overhaul
 ✔ Ship info hud @done(26-12-26 23:52)
     ✔ fuel @done(26-12-26 23:52)
 
-Shoot target ships with lasers and missiles
+Add space station with landing pad & refuel
+    ✔ Create sprites @done(26-12-28 02:35)
+        ✔ Landing pad @done(26-12-28 02:35)
+        ✔ connector @done(26-12-28 02:35)
+        ✔ primitive station block @done(26-12-28 02:35)
+    
+    ✔ create landing pad prefab @done(26-12-28 03:36)
 
-Primitive stations
+    ✔ light prefab @done(26-12-28 03:36)
+
+    ✔ add lights to landing pad @done(26-12-28 03:36)
+
+    ✔ Create blinking light prefab @done(26-12-28 03:36)
+
+    ✔ add blinking lights to landing pad @done(26-12-28 03:36)
+
+    ✔ create station with landing pad @done(26-12-28 03:36)
+        ✔ stat colliders @done(26-12-28 03:36)
+
+    Implement landing 
+        When hovering over and interaction key E is pressed
+            Disable ship input 
+            Move to pad centre
+            Rotate towards pad face direction
+
+        Implement refueling
+
+    

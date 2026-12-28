@@ -51,17 +51,17 @@ func _ready() -> void:
 	emp.scouting_module.ship_pool.add(scout)
 
 	# Test star node
-	var star_pos := Vector2(-840.0, -1040.0)
+	# var star_pos := Vector2(-840.0, -1040.0)
 
-	var star_n := star_scn.instantiate() as Star2D
+	# var star_n := star_scn.instantiate() as Star2D
 
-	star_n.name = 'Test Star'
+	# star_n.name = 'Test Star'
 
-	star_n.set_radius_pixels(16.0)
-	star_n.set_luminance_radius(2400.0)
+	# star_n.set_radius_pixels(16.0)
+	# star_n.set_luminance_radius(2400.0)
 
-	star_parent.add_child(star_n)
-	star_n.global_position = star_pos
+	# star_parent.add_child(star_n)
+	# star_n.global_position = star_pos
 
 	
 

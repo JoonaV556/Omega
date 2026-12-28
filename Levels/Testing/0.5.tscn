@@ -24,11 +24,10 @@
 [ext_resource type="Texture2D" uid="uid://lrls8fplpl5w" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_2.png" id="19_tgk3w"]
 [ext_resource type="Script" uid="uid://d106ew175y1va" path="res://Code/Other/health.gd" id="20_ajwjp"]
 [ext_resource type="Script" uid="uid://dkiiopqap8m14" path="res://Code/Space/omega_ui.gd" id="21_utaam"]
-[ext_resource type="OccluderPolygon2D" uid="uid://ckbo3wfslqhhf" path="res://Resources/textures/occluder_polygons/occluder_polygon_circle.tres" id="22_d8ray"]
-[ext_resource type="Texture2D" uid="uid://bu0n24sp8wal6" path="res://Resources/textures/planet_generic.tres" id="22_de5av"]
 [ext_resource type="Theme" uid="uid://bf1p3fspe0340" path="res://Resources/UI/theme_globa.tres" id="22_s1p31"]
 [ext_resource type="Texture2D" uid="uid://cmaqsrwp7qen0" path="res://Resources/UI/texture_selected_object_overlay.tres" id="23_a28w5"]
 [ext_resource type="PackedScene" uid="uid://cn3xqqpj47cga" path="res://Scenes/Space/star_2d.tscn" id="23_de5av"]
+[ext_resource type="PackedScene" uid="uid://belun276q63wc" path="res://Scenes/Space/test_refueling_station.tscn" id="24_b4vr7"]
 [ext_resource type="Script" uid="uid://c7yhanfund7dm" path="res://Code/Space/map_ui.gd" id="24_xcwdo"]
 [ext_resource type="Texture2D" uid="uid://l77mirirfanb" path="res://Resources/UI/texture_stellar_object.tres" id="25_y2j7q"]
 [ext_resource type="Shader" uid="uid://hwmgemocbhlx" path="res://Code/Shaders/color_rect_vignette.gdshader" id="26_6jf6t"]
@@ -141,6 +140,7 @@ repeat_times = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer - Gameworld/Parallax2D" unique_id=1440431655]
 light_mask = 0
+z_index = -2
 material = SubResource("ShaderMaterial_ad1xt")
 texture = ExtResource("1_e7mp6")
 centered = false
@@ -585,14 +585,8 @@ position = Vector2(2156, 2132)
 [node name="wp4" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D - npc waypoints" unique_id=214957194]
 position = Vector2(2677, 1858)
 
-[node name="Sprite2D - planet" type="Sprite2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=1474978863]
-position = Vector2(-465.0001, -690)
-scale = Vector2(5, 5)
-texture = ExtResource("22_de5av")
-
-[node name="LightOccluder2D" type="LightOccluder2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Sprite2D - planet" unique_id=201737510]
-z_index = -1
-occluder = ExtResource("22_d8ray")
+[node name="Test Refueling Station" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=1218756260 instance=ExtResource("24_b4vr7")]
+position = Vector2(645, -672)
 
 [node name="Omega UI" type="CanvasLayer" parent="." unique_id=1645446355 node_paths=PackedStringArray("map_ui")]
 script = ExtResource("21_utaam")

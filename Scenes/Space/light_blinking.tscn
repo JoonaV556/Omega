@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dgxy5r1nb6743"]
+
+[ext_resource type="Texture2D" uid="uid://dponu0tksyqpk" path="res://Assets_LICENSED/Sprites/tileset_placeholder_three-step-gradient_30x30.png" id="1_707fs"]
+[ext_resource type="Texture2D" uid="uid://cxqnbfvn863w4" path="res://Resources/textures/texture_circle_light.tres" id="2_l1ue2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cd8s"]
+atlas = ExtResource("1_707fs")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="Animation" id="Animation_3cd8s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Glow Light:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_5y5en"]
+resource_name = "light_blink"
+length = 1.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Glow Light:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334, 0.46666667, 0.6333333, 0.6666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ou14b"]
+_data = {
+&"RESET": SubResource("Animation_3cd8s"),
+&"light_blink": SubResource("Animation_5y5en")
+}
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5y5en"]
+blend_mode = 1
+
+[node name="Light - Blinking" type="Sprite2D" unique_id=1616159623]
+modulate = Color(1, 0, 0, 1)
+z_index = 1
+scale = Vector2(0.08, 0.08)
+texture = SubResource("AtlasTexture_3cd8s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1726222790]
+libraries/ = SubResource("AnimationLibrary_ou14b")
+autoplay = &"light_blink"
+
+[node name="Glow Light" type="Sprite2D" parent="." unique_id=484719434]
+visible = false
+modulate = Color(1.8247963, 0, 0, 1)
+z_index = -1
+material = SubResource("CanvasItemMaterial_5y5en")
+scale = Vector2(4.085, 4.085)
+texture = ExtResource("2_l1ue2")

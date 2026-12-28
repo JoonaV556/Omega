@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://doe5saotiic87"]
+
+[ext_resource type="Texture2D" uid="uid://cxqnbfvn863w4" path="res://Resources/textures/texture_circle_light.tres" id="1_4p0py"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5y5en"]
+blend_mode = 1
+
+[node name="Glow Light" type="Sprite2D" unique_id=484719434]
+visible = false
+modulate = Color(1.8247963, 0, 0, 1)
+z_index = -1
+material = SubResource("CanvasItemMaterial_5y5en")
+scale = Vector2(4.085, 4.085)
+texture = ExtResource("1_4p0py")

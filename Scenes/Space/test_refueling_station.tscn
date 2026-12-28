@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://belun276q63wc"]
+
+[ext_resource type="Texture2D" uid="uid://q8bpoxaqi66t" path="res://Resources/textures/texture_landing_pad.tres" id="1_c4n5f"]
+[ext_resource type="Texture2D" uid="uid://cxqnbfvn863w4" path="res://Resources/textures/texture_circle_light.tres" id="2_tg0bn"]
+[ext_resource type="PackedScene" uid="uid://dgxy5r1nb6743" path="res://Scenes/Space/light_blinking.tscn" id="3_gu7rx"]
+[ext_resource type="Texture2D" uid="uid://ch2j30m8mcyhw" path="res://Assets_LICENSED/Sprites/station_modules.png" id="4_xrcbp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2t4v"]
+atlas = ExtResource("4_xrcbp")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3cd8s"]
+radius = 62.201286
+
+[node name="Test Refueling Station" type="Node2D" unique_id=1218756260]
+
+[node name="Landing Pad" type="Node2D" parent="." unique_id=2113079074]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="Landing Pad" unique_id=571862891]
+texture = ExtResource("1_c4n5f")
+
+[node name="PointLight2D" type="PointLight2D" parent="Landing Pad" unique_id=766059800]
+z_index = 11
+scale = Vector2(2.55, 2.55)
+energy = 4.0
+range_layer_min = -3
+range_layer_max = 4
+texture = ExtResource("2_tg0bn")
+
+[node name="Light - Blinking" parent="Landing Pad" unique_id=1616159623 instance=ExtResource("3_gu7rx")]
+position = Vector2(38, 38)
+
+[node name="Light - Blinking2" parent="Landing Pad" unique_id=436244689 instance=ExtResource("3_gu7rx")]
+position = Vector2(38, -38)
+
+[node name="Light - Blinking3" parent="Landing Pad" unique_id=1205549175 instance=ExtResource("3_gu7rx")]
+position = Vector2(-38, -38)
+
+[node name="Light - Blinking4" parent="Landing Pad" unique_id=1216696965 instance=ExtResource("3_gu7rx")]
+position = Vector2(-38, 38)
+
+[node name="Station" type="Node2D" parent="." unique_id=662878345]
+z_index = -1
+position = Vector2(-127, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Station" unique_id=1942272720]
+texture = SubResource("AtlasTexture_l2t4v")
+
+[node name="PointLight2D" type="PointLight2D" parent="Station" unique_id=586615544]
+z_index = 11
+scale = Vector2(1.945, 1.945)
+energy = 4.0
+range_layer_min = -3
+range_layer_max = 4
+texture = ExtResource("2_tg0bn")
+
+[node name="Light - Blinking" parent="Station" unique_id=1061140185 instance=ExtResource("3_gu7rx")]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Station" unique_id=1164250701]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Station/StaticBody2D" unique_id=171629904]
+shape = SubResource("CircleShape2D_3cd8s")

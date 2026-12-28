@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dgfcs4fskaarf"]
+
+[ext_resource type="Texture2D" uid="uid://q8bpoxaqi66t" path="res://Resources/textures/texture_landing_pad.tres" id="1_iovs3"]
+[ext_resource type="Texture2D" uid="uid://cxqnbfvn863w4" path="res://Resources/textures/texture_circle_light.tres" id="2_dgouc"]
+[ext_resource type="PackedScene" uid="uid://dgxy5r1nb6743" path="res://Scenes/Space/light_blinking.tscn" id="3_vueqp"]
+
+[node name="Landing Pad" type="Node2D" unique_id=1823977107]
+z_index = -1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=698683107]
+texture = ExtResource("1_iovs3")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1697540458]
+z_index = 11
+scale = Vector2(2.55, 2.55)
+energy = 4.0
+range_layer_min = -3
+range_layer_max = 4
+texture = ExtResource("2_dgouc")
+
+[node name="Light - Blinking" parent="." unique_id=1616159623 instance=ExtResource("3_vueqp")]
+position = Vector2(38, 38)
+
+[node name="Light - Blinking2" parent="." unique_id=910215370 instance=ExtResource("3_vueqp")]
+position = Vector2(38, -38)
+
+[node name="Light - Blinking3" parent="." unique_id=1404694113 instance=ExtResource("3_vueqp")]
+position = Vector2(-38, -38)
+
+[node name="Light - Blinking4" parent="." unique_id=1650486168 instance=ExtResource("3_vueqp")]
+position = Vector2(-38, 38)
