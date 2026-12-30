@@ -37,6 +37,8 @@ enum SteeringMode {
 var ship_id: int = -1
 var ship: SpaceShip
 
+var _input_enabled: bool = true
+
 # Where ship points to
 var input_steer_direction: Vector2
 
@@ -90,6 +92,9 @@ func _physics_process(delta: float) -> void:
 		ship = SpaceshipManager.get_ship(ship_id)
 
 	if !ship.fuel_storage.has_fuel():
+		return
+
+	if !_input_enabled:
 		return
 
 	# steer 
@@ -158,6 +163,13 @@ func _update_thrust_input_flags() -> void:
 		_thrust_input_last_frame = false
 
 
+func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
+	# Cap max speed
+	if linear_velocity.length() / 16.0 > max_speed:
+		var limited = linear_velocity.normalized() * max_speed * 16
+		linear_velocity = limited
+
+
 func apply_input(
 	thrust: float, 
 	strafe: float, 
@@ -182,8 +194,17 @@ func apply_input(
 		input_fire = false
 
 
-func _integrate_forces(_state: PhysicsDirectBodyState2D) -> void:
-	# Cap max speed
-	if linear_velocity.length() / 16.0 > max_speed:
-		var limited = linear_velocity.normalized() * max_speed * 16
-		linear_velocity = limited
+func reset_input():
+	input_steer_direction = Vector2.UP
+	input_thrust = 0.0
+	input_fire = false
+
+	
+func disable_input():
+	reset_input()
+	_input_enabled = false
+
+
+func enable_input():
+	reset_input()
+	_input_enabled = true

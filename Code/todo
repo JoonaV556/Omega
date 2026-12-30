@@ -1872,10 +1872,26 @@ Add space station with landing pad & refuel
         ✔ stat colliders @done(26-12-28 03:36)
 
     Implement landing 
-        When hovering over and interaction key E is pressed
-            Disable ship input 
-            Move to pad centre
-            Rotate towards pad face direction
+        ✔ SCTR en dis ship input funcs @done(26-12-28 23:13)
+
+        ✔ Add dockingagent to landing pad @done(26-12-30 16:53)
+            ✔ area2d @done(26-12-30 16:53)
+
+        ✔ playerdocking @done(26-12-30 17:06)
+            ✔ when dock key pressed @done(26-12-30 17:06)
+                ✔ check if landing pad nearby @done(26-12-30 17:06)
+                ✔ try land @done(26-12-30 17:06)
+
+        ✔ lp controller @done(26-12-30 17:36)
+            ✔ implement landing @done(26-12-30 17:36)
+
+        ✔ When hovering over and interaction key E is pressed @done(26-12-30 17:36)
+            ✔ Disable ship input @done(26-12-30 17:36)
+            ✔ Move to pad centre @done(26-12-30 17:36)
+            ✔ Rotate towards pad face direction @done(26-12-30 17:36)
+
+        implement undocking
+        
 
         Implement refueling
 

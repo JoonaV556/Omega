@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://belun276q63wc"]
 
 [ext_resource type="Texture2D" uid="uid://q8bpoxaqi66t" path="res://Resources/textures/texture_landing_pad.tres" id="1_c4n5f"]
+[ext_resource type="Script" uid="uid://cvpdrw7ld7csp" path="res://Code/Space/landing_pad_controller.gd" id="1_tg0bn"]
 [ext_resource type="Texture2D" uid="uid://cxqnbfvn863w4" path="res://Resources/textures/texture_circle_light.tres" id="2_tg0bn"]
 [ext_resource type="PackedScene" uid="uid://dgxy5r1nb6743" path="res://Scenes/Space/light_blinking.tscn" id="3_gu7rx"]
 [ext_resource type="Texture2D" uid="uid://ch2j30m8mcyhw" path="res://Assets_LICENSED/Sprites/station_modules.png" id="4_xrcbp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tg0bn"]
+size = Vector2(124, 124)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l2t4v"]
 atlas = ExtResource("4_xrcbp")
@@ -14,8 +18,10 @@ radius = 62.201286
 
 [node name="Test Refueling Station" type="Node2D" unique_id=1218756260]
 
-[node name="Landing Pad" type="Node2D" parent="." unique_id=2113079074]
+[node name="Landing Pad" type="Area2D" parent="." unique_id=1968152281]
 z_index = -1
+script = ExtResource("1_tg0bn")
+metadata/_custom_type_script = "uid://cvpdrw7ld7csp"
 
 [node name="Sprite2D" type="Sprite2D" parent="Landing Pad" unique_id=571862891]
 texture = ExtResource("1_c4n5f")
@@ -39,6 +45,9 @@ position = Vector2(-38, -38)
 
 [node name="Light - Blinking4" parent="Landing Pad" unique_id=1216696965 instance=ExtResource("3_gu7rx")]
 position = Vector2(-38, 38)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Landing Pad" unique_id=1720712406]
+shape = SubResource("RectangleShape2D_tg0bn")
 
 [node name="Station" type="Node2D" parent="." unique_id=662878345]
 z_index = -1

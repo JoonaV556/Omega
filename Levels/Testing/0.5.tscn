@@ -23,6 +23,7 @@
 [ext_resource type="Script" uid="uid://ev6ok1ppu5jg" path="res://Code/Space/limboai_tasks/task_fly_to.gd" id="18_lsdog"]
 [ext_resource type="Texture2D" uid="uid://lrls8fplpl5w" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_2.png" id="19_tgk3w"]
 [ext_resource type="Script" uid="uid://d106ew175y1va" path="res://Code/Other/health.gd" id="20_ajwjp"]
+[ext_resource type="Script" uid="uid://h1mhmfi68ccq" path="res://Code/Space/player_docking.gd" id="21_l2t4v"]
 [ext_resource type="Script" uid="uid://dkiiopqap8m14" path="res://Code/Space/omega_ui.gd" id="21_utaam"]
 [ext_resource type="Theme" uid="uid://bf1p3fspe0340" path="res://Resources/UI/theme_globa.tres" id="22_s1p31"]
 [ext_resource type="Texture2D" uid="uid://cmaqsrwp7qen0" path="res://Resources/UI/texture_selected_object_overlay.tres" id="23_a28w5"]
@@ -238,6 +239,10 @@ script = ExtResource("17_nlsmf")
 metadata/_custom_type_script = "uid://bkwo747cwgho4"
 
 [node name="ThrusterSfxController" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=2010042503 instance=ExtResource("18_kdrsn")]
+
+[node name="PlayerDocking2D" type="Node2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player" unique_id=164832302]
+script = ExtResource("21_l2t4v")
+metadata/_custom_type_script = "uid://h1mhmfi68ccq"
 
 [node name="NPC Ship" type="RigidBody2D" parent="CanvasLayer - Gameworld/Node2D - Ambient light modulate root" unique_id=1429536951]
 position = Vector2(-323, -469)
