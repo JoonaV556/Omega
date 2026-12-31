@@ -1890,9 +1890,12 @@ Add space station with landing pad & refuel
             ✔ Move to pad centre @done(26-12-30 17:36)
             ✔ Rotate towards pad face direction @done(26-12-30 17:36)
 
-        implement undocking
-        
+        ✔ implement undocking @done(26-12-31 03:33)
 
+        ✔ add docking gui @done(26-12-31 03:33)
+        
         Implement refueling
+
+        ship ctr - disable firing while input disabled
 
     

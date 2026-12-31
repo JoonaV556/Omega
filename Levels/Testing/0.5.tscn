@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://dyk6ysv3eokqt" path="res://Code/Space/impact_effect_deal_knockback.gd" id="7_ad1xt"]
 [ext_resource type="Texture2D" uid="uid://dponu0tksyqpk" path="res://Assets_LICENSED/Sprites/tileset_placeholder_three-step-gradient_30x30.png" id="8_b4vr7"]
 [ext_resource type="Script" uid="uid://cchvsnfh6tt62" path="res://Code/Space/spaceship_controller.gd" id="9_l2t4v"]
-[ext_resource type="Texture2D" uid="uid://iu4dco8fmhb7" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/Modern_Exteriors_Complete_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Up_1.png" id="10_vjuwx"]
+[ext_resource type="Texture2D" uid="uid://ddltdu6gkoggb" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/Modern_Exteriors_Complete_Singles_16x16/ME_Singles_Vehicles_16x16_Car_Up_1.png" id="10_vjuwx"]
 [ext_resource type="Script" uid="uid://dvptk1jbvxb5i" path="res://Code/Space/gun2d.gd" id="11_3cd8s"]
 [ext_resource type="Script" uid="uid://pvt88xa50146" path="res://Code/Space/stellar_position_tracker_2d.gd" id="12_5y5en"]
 [ext_resource type="Script" uid="uid://bvauvrtpif65y" path="res://Code/Space/player_ship_input.gd" id="13_ou14b"]
@@ -21,7 +21,7 @@
 [ext_resource type="Script" uid="uid://bkwo747cwgho4" path="res://Code/Space/ship_instance_proxy.gd" id="17_nlsmf"]
 [ext_resource type="PackedScene" uid="uid://cfitntjjixc2b" path="res://Scenes/Space/scene_thruster_sfx_controller.tscn" id="18_kdrsn"]
 [ext_resource type="Script" uid="uid://ev6ok1ppu5jg" path="res://Code/Space/limboai_tasks/task_fly_to.gd" id="18_lsdog"]
-[ext_resource type="Texture2D" uid="uid://lrls8fplpl5w" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_2.png" id="19_tgk3w"]
+[ext_resource type="Texture2D" uid="uid://bic87sgsjrwiy" path="res://Assets_LICENSED/Sprites/Modern_Exteriors_16x16/ME_Theme_Sorter_16x16/11_Camping_Singles_16x16/ME_Singles_Camping_16x16_Rock_2.png" id="19_tgk3w"]
 [ext_resource type="Script" uid="uid://d106ew175y1va" path="res://Code/Other/health.gd" id="20_ajwjp"]
 [ext_resource type="Script" uid="uid://h1mhmfi68ccq" path="res://Code/Space/player_docking.gd" id="21_l2t4v"]
 [ext_resource type="Script" uid="uid://dkiiopqap8m14" path="res://Code/Space/omega_ui.gd" id="21_utaam"]
@@ -866,6 +866,22 @@ script = ExtResource("40_l2t4v")
 ship_ctr = NodePath("../../../../../CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player")
 metadata/_custom_type_script = "uid://dxmn0pte0ai43"
 
+[node name="Label - Station" type="Label" parent="Omega UI/CanvasLayer - Omega UI/Omega UI" unique_id=554833390]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -12.0
+offset_right = -124.0
+offset_bottom = 7.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "Station"
+
 [node name="DebugCloseApp" type="Node" parent="." unique_id=595993975]
 script = ExtResource("35_4myre")
 editor_only = false
@@ -938,6 +954,8 @@ autoplay = true
 [connection signal="on_origin_shift" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="SpaceChunkRenderer" method="update_render_origin"]
 [connection signal="on_origin_shift_position_treshold_exceeded" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/StellarPositionTracker" to="OriginShifter" method="origin_shift"]
 [connection signal="on_scanned" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/DiscoveryScanner2D" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/ShipInstanceProxy" method="call_func_on_module" binds= [&"DiscoveryAgent", &"discover_body"]]
+[connection signal="on_landed" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/PlayerDocking2D" to="Omega UI/CanvasLayer - Omega UI/Omega UI/Label - Station" method="show"]
+[connection signal="on_take_off" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Ship - Player/PlayerDocking2D" to="Omega UI/CanvasLayer - Omega UI/Omega UI/Label - Station" method="hide"]
 [connection signal="on_thrust_input_ended" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship/ThrusterSfxController" method="stop_thruster_sfx"]
 [connection signal="on_thrust_input_started" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/NPC Ship/ThrusterSfxController" method="start_thruster_sfx"]
 [connection signal="on_died" from="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid/Health" to="CanvasLayer - Gameworld/Node2D - Ambient light modulate root/Node2D asteroids/Asteroid" method="queue_free"]
